@@ -1,4 +1,4 @@
-"""Derive manuscript tables, figures and editable-slide values from saved calls."""
+"""Derive figures and tables for the November 1.5B run from its saved calls."""
 import hashlib
 import json
 import os
@@ -25,7 +25,7 @@ def save(fig,name):
 
 def build():
  runs={}
- for path in sorted((ROOT/'results/study').glob('*/study.json')):
+ for path in [ROOT/'results/study/qwen2.5-1.5b/study.json']:
   data=json.loads(path.read_text());runs[data['metadata']['context']['model']]=data
  if not runs:raise SystemExit('No completed study to visualize')
  models=list(runs);short=lambda m:m.rsplit(':',1)[-1].upper()

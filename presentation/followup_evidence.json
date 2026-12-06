@@ -1,0 +1,128 @@
+{
+  "task_count": 24,
+  "planned_model_slots": 432,
+  "total_model_calls": 431,
+  "calls_per_checkpoint": 144,
+  "small_returned": 143,
+  "small_aborts": 1,
+  "small_skipped": 0,
+  "initial_schema": {
+    "0.5B": [
+      0,
+      12
+    ],
+    "1.5B": [
+      20,
+      23
+    ]
+  },
+  "feedback_numeric": {
+    "0.5B": [
+      0,
+      0
+    ],
+    "1.5B": [
+      19,
+      18
+    ]
+  },
+  "feedback_chart": {
+    "0.5B": [
+      0,
+      0
+    ],
+    "1.5B": [
+      1,
+      1
+    ]
+  },
+  "complete": {
+    "0.5B": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ],
+    "1.5B": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0
+      ]
+    ]
+  },
+  "compound": {
+    "numeric": {
+      "clean": {
+        "n": 24,
+        "failed": 0,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "consistent_wrong_value": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      },
+      "four_field_fault": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      }
+    },
+    "schema_numeric": {
+      "clean": {
+        "n": 24,
+        "failed": 0,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "consistent_wrong_value": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      },
+      "four_field_fault": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      }
+    },
+    "full": {
+      "clean": {
+        "n": 24,
+        "failed": 0,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "consistent_wrong_value": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "four_field_fault": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 24
+      }
+    }
+  },
+  "compound_candidates": 72
+}

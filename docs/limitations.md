@@ -24,13 +24,16 @@
 
 ## Paired extension
 
-The completed extension uses Qwen2.5 1.5B only, 24 new tasks, two generation formats,
-three conditions and one seed: 144 actual calls. A planned 3B model could not be fully
+The November extension uses Qwen2.5 1.5B, 24 tasks, two generation formats,
+three conditions and one seed: 144 calls. The December follow-up repeats the
+comparison at 0.5B with 143 responses out of 144 planned slots. The repeated-token
+provider abort has no content score. This is one family, one seed and the
+same dataset. Runs occurred on different dates. A planned 3B model could not be fully
 acquired and verified. The reduction was recorded after 1.5B outcomes were available;
 it is not a result-blind amendment. See extension_execution_note.md.
 
-Schema validity improves from 20/24 to 23/24 initially, while complete correctness stays
-zero. A zero/zero comparison is a floor effect, not evidence of equivalence. Field-level
+For 1.5B, initial schema validity changes from 20/24 to 23/24 while complete
+correctness stays zero. A zero/zero comparison is a floor effect, not evidence of equivalence. Field-level
 paired tests are descriptive secondary analyses with no multiplicity adjustment.
 Repeated templates, related endpoints and overlapping countries limit independence.
 
@@ -40,6 +43,14 @@ not representative samples; grouped totals refer only to included countries. Urb
 is derived and rounded to six decimals. Source estimates are not independently validated.
 At a billion people, relative tolerance 1e-6 allows about a thousand people of difference;
 reported numeric correctness is not integer-exact population accounting.
+
+## Compound challenge
+
+The 72 additional candidates reuse the 24 paired tasks. Both designed faulty
+conditions include a metric discrepancy, so every checker can reject them.
+Exact path identification distinguishes partial diagnosis from complete field
+localization. Neither condition estimates natural errors, unseen operations or
+claim verification beyond the contract.
 
 ## Evidence receipts
 

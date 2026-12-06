@@ -2,8 +2,10 @@
 
 The frozen `protocol_v2.md` planned two capacities (1.5B and 3B), 144 calls each.
 The **realized extension contains the complete 1.5B run only: 144 calls**. Together
-with the preserved 144-call original pilot, the repository contains **288 actual
-model calls**, not 432. No partial 3B output is scored or reported.
+with the preserved 144-call original pilot, this November release contained **288 actual
+model calls**. No partial 3B output is scored or reported. The separately frozen
+[December follow-up](followup_protocol.md) later accounts for 144 slots at 0.5B, bringing
+the archive to 431 completed responses and one provider abort. No response is from 3B.
 
 The 3B weight transfer repeatedly failed with EOF/TLS errors. Eight standard
 download attempts and a separate byte-range acquisition did not produce a fully

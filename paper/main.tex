@@ -2,6 +2,7 @@
 \input{format.tex}
 \input{results_macros.tex}
 \input{study_macros.tex}
+\input{followup_numbers.tex}
 \newcommand{\AuthorName}{BAHODIR KODIRJON UGLI NAZAROV}
 \newcommand{\StudentID}{}
 \newcommand{\SubmissionMonth}{December 2026}
@@ -47,9 +48,9 @@ AI-Generated Data Analysis\par}
 \pagenumbering{roman}
 \thispagestyle{plain}
 \section*{Abstract}
-AI-generated analyses can report a correct statistic beside a contradictory chart. \mbox{TrustVerify} independently recomputes six descriptive operations from a CSV and a human-approved analysis contract, then checks the reported metrics, units, valid-row counts and chart data. An independently implemented SQLite evaluator supplies reference answers for the experiments. In controlled testing, the checker detects 288 of 336 injected faults, including every supported structured mutation, with zero false alarms on 48 clean reports. The 48 unsupported causal claims pass the structured checks.
+AI-generated analyses can report a correct statistic beside a contradictory chart. \mbox{TrustVerify} recomputes six descriptive operations from a CSV and a human-approved contract, then checks metrics, units, valid-row counts and chart data against the recomputed result. In controlled testing, it detects all 288 structured mutations and misses all 48 unsupported causal claims, with no false alarms among 48 clean reports. In a separate challenge, it localizes every planted field in \CompoundExact/\CompoundBad{} compound faulty reports, including reports whose chart and metric agree on the same wrong value.
 
-The evaluation archives 288 model calls across an initial pilot and a paired extension. The extension uses Qwen2.5 1.5B on 24 new tasks, including 12 derived from World Bank data. Initial schema compliance is 20/24 in JSON mode and 23/24 with schema constraints. After executable feedback, 19/24 and 18/24 numerical results agree with the reference in the respective modes. Complete structured correctness remains 0/24 in every condition, with chart agreement a persistent failure. The prototype accepts custom CSVs and generates receipts that reproduce individual verification decisions. The results show why format compliance, numerical agreement and the validity of a report's interpretation each require their own evidence.
+The evaluation archives \TotalModelCalls{} completed model responses across a pilot and two matched runs on 24 tasks, half drawn from World Bank data. An independent SQLite implementation supplies reference answers. In the 1.5B run, feedback yields correct metrics on 19/24 JSON-mode tasks and 18/24 schema-mode tasks, yet no report passes every structured check. At 0.5B, the corresponding counts per 24 planned tasks are \SmallNumericJSON{} and \SmallNumericSchema. Availability is reported separately. A corrected number is insufficient when the chart, unit or row count still disagrees. Replayable receipts identify the input and reproduce individual verdicts.
 
 \vspace{5mm}
 \noindent{\color{SCURed}\rule{18mm}{.7pt}}\par
@@ -61,7 +62,7 @@ The evaluation archives 288 model calls across an initial pilot and a paired ext
 \noindent\textsf{\textbf{Keywords:}} language models, verification, data analysis, JSON Schema, reproducibility
 \clearpage
 \setcounter{tocdepth}{2}
-\begingroup\small\setstretch{1.05}
+\begingroup\small\setstretch{.97}\setlength{\parskip}{0pt}
 \tableofcontents
 \endgroup
 \clearpage
@@ -74,7 +75,9 @@ The setting is deliberately bounded. A user approves the operation, source colum
 
 The investigation addresses four questions. RQ1 asks which errors are detected by successive checking layers. RQ2 compares executable-feedback repair with self-review under equal model-call budgets. RQ3 asks whether schema-constrained generation improves complete-report correctness, separately from format compliance. RQ4 examines what assurance remains outside an executable check, including narrative meaning and the approved contract's intent.
 
-The contribution is an inspectable software system and a small empirical study, rather than a new language model. The repository supplies an independent SQL oracle, frozen datasets and actual model-call evidence; a paired extension adds public observations and isolates the generation-format factor. A portable receipt links each verification result to its exact CSV, contract and candidate report. These components support a practical workflow in which a reader can reproduce the check and see its limits.
+The project contributes a verifier and an evaluation that separates four outcomes: rejecting a report, localizing its faulty fields, correcting a number and producing a complete structured report. The repository supplies an independent SQL oracle, frozen datasets, and matched format comparisons at two model capacities. A portable receipt links each verification result to its exact CSV, contract and candidate report.
+
+\textbf{Main finding.} Agreement within a report is weak evidence by itself. A chart and statistic may repeat the same wrong value. Independent recomputation exposes both discrepancies, while the model study shows why repairing a number still does not repair the rest of the report. Section~\ref{sec:evaluation-results} separates these claims and their denominators.
 
 \section{Related work and research position}
 \subsection{Feedback and reasoning correction}
@@ -86,7 +89,7 @@ JSONSchemaBench evaluates constrained generation through schema coverage, effici
 DSBench evaluates realistic data-analysis and modeling tasks~\cite{jing2025dsbench}; ScienceAgentBench evaluates scientific workflow artifacts with task-specific criteria~\cite{chen2025scienceagent}. These studies motivate scoring produced outputs and keeping evidence rather than treating a generated answer as completed work. Our 12-row tasks offer controlled diagnosis, but do not reproduce their end-to-end workflows or establish broad data-science competence.
 
 \subsection{Evidence boundaries and recent verification research}
-TrustDABench studies reliability when evidence is insufficient and robustness when equivalent tables are represented differently~\cite{shi2026trustda}. CausalVerify separates method recognition, design, execution and recovery of causal estimates~\cite{zhang2026causalverify}. These 2026 studies reinforce the need to define the target of verification. TrustVerify checks descriptive structured outputs under a supplied contract; it does not validate causal identification or certify the source data. The causal-narrative counterexample makes that boundary observable.
+TrustDABench perturbs evidence paths and evaluates whether a model identifies insufficient evidence or preserves its analysis under changes to table representation~\cite{shi2026trustda}. Here a person approves the contract and the checker evaluates the resulting report fields. A compound test therefore manipulates the submitted report, including cases in which the chart and metric repeat an identical error. CausalVerify evaluates recovery of an intended causal estimand after implementation~\cite{zhang2026causalverify}. TrustVerify's reference is a descriptive statistic under a supplied contract. The causal-narrative counterexample marks where that comparison stops.
 
 \begin{table}[!htbp]\centering\small
 \caption{Position of the project relative to recent research. Benchmark scores are not directly comparable.}
@@ -172,25 +175,30 @@ Original bulk ZIPs, country metadata, normalized extracts, CSVs and independent 
 \label{tab:inventory}
 \begin{tabular}{@{}p{4.5cm}p{4.8cm}p{5.6cm}@{}}\toprule
 Experiment & Data and comparison & Size\\\midrule
-Controlled checking & Synthetic test tasks; 3 checking layers & 48 clean + 336 faulty reports per layer\\
-Original pilot & Synthetic variants 02--05; 0.5B and 1.5B & 24 tasks/model; 144 calls total\\
-Paired extension & 12 synthetic + 12 public tasks; 2 formats & 24 tasks; \StudyModels\ completed model capacity; \StudyCalls\ calls\\\bottomrule
+Single-fault benchmark & Synthetic test tasks, 3 checking layers & 48 clean + 336 faulty reports per layer\\
+Original pilot & Synthetic variants 02--05, 0.5B and 1.5B & 24 tasks per checkpoint, 144 calls total\\
+November paired run & 12 synthetic + 12 public tasks, 1.5B & 24 tasks, 2 formats, 144 calls\\
+December replication & Same tasks and settings at 0.5B & 144 planned slots, \SmallReturned{} responses\\
+Compound challenge & Same 24 tasks, new controlled faults & 24 clean + 48 faulty reports per layer\\\bottomrule
 \end{tabular}
 \end{table}
 
 \subsection{Generation factors, pairing and integrity}
-The realized extension compares ordinary JSON mode with JSON-Schema-constrained mode for Qwen2.5 1.5B. A planned 3B capacity comparison was not completed because repeated weight-transfer failures prevented a verified local model download. Both receive identical prompt text, including the schema. Only the API \texttt{format} value differs, following the documented interface~\cite{ollamaschema2026}. The schema contains no gold metric values, correct unit, row count, enumerated metric keys or chart references.
+The matched runs compare ordinary JSON mode with JSON-Schema-constrained mode for Qwen2.5. A planned 3B comparison was not completed because repeated weight-transfer failures prevented a verified local model download. Both generation modes receive identical prompt text, including the schema. Only the API \texttt{format} value differs, following the documented interface~\cite{ollamaschema2026}. The schema contains no gold metric values, correct unit, row count, enumerated metric keys or chart references.
 
-Every task and format receives an initial call and independent self-review/feedback branches from that same initial answer. Format order and second-branch order are counterbalanced by task index. All calls use temperature 0, seed 31415, context 4096 and output cap 512. The full planned design was $24\times2\times3\times2=288$ new calls; the realized one-capacity extension contains 144. Together with the preserved pilot, 288 actual model calls are published. The execution note records this scope reduction after the 1.5B outcomes were available. No output is retried for better content or selected as a preferred sample.
+Each task and format receives an initial call and independent self-review/feedback branches from that same initial answer when it is available. Format order and second-branch order are counterbalanced by task index. Calls use temperature 0, seed 31415, context 4096 and output cap 512. The November run contains 144 responses at 1.5B. The December follow-up supplies \SmallReturned{} responses from 144 planned slots at 0.5B. Together with the preserved pilot, \TotalModelCalls{} completed responses are published. No completed response is retried or selected for better content.
 
-Raw requests and responses carry hashes, timestamps, model digest and code/protocol/task context. Resume requires matching requests, model digest, source data, prompts and experimental code. Changed content is rejected. Operational network/service failures stop execution and are not counted as model errors; truncated model content remains a scored failure. Exact digests and settings are in the saved metadata.
+Raw requests and responses carry hashes, timestamps, model digest and code, protocol and task context. Resume requires matching requests and inputs. The December runner initially stopped on a provider error. The documented continuation preserves completed responses and records repeated-token provider aborts without assigning them content scores. Branches without an initial response are recorded as skipped. Truncated responses returned by the API remain available and scored. The saved execution note and metadata provide the exact conditions.
+
+\subsection{Compound report faults}
+The December protocol fixes two faulty candidates per task, built from the independent SQLite answer, and one clean control. In the first fault, the metric and its chart value agree on the same deliberately biased number. The second changes the metric, unit, complete-row count and chart value independently. The clean controls keep their values unchanged and reverse paired chart labels and values when there are multiple groups. A rejection counts as exact localization only when the finding paths are exactly those planted. The checker receives neither the candidate's fault label nor its expected finding paths.
 
 \subsection{Outcomes and descriptive uncertainty}
 Extension primary correctness requires compliance with the fixed JSON schema and correct metric labels/values, unit, row count and chart data against the independent oracle. Narrative meaning remains outside scope. Secondary outcomes separately count schema compliance, numerical mappings and each checked field, as well as truncations, latency and token usage. Deterministic recomputation is scored separately.
 
 Each condition has 24 paired tasks; synthetic and public strata each have 12. Wilson 95\% intervals describe condition-level complete correctness. Paired comparisons record improved, regressed and unchanged task outcomes and an exact two-sided McNemar test over discordant pairs. These are descriptive comparisons of a small constructed set, with multiple related outcomes and no multiplicity adjustment. Country cohorts and operation templates induce dependence; no population-wide significance claim is made. The original pilot retains its separately documented paired bootstrap analysis.
 
-\section{Results and error analysis}
+\section{Results and error analysis}\label{sec:evaluation-results}
 \subsection{Controlled checking coverage}
 Numeric-only checking detects 96/336 injected faults (28.6\%); adding schema checks detects 144 (42.9\%); full checking detects 288 (85.7\%). Full checking detects every supported structured mutation, with zero false alarms among 48 clean reports, but misses all 48 causal-narrative mutations. Figure~\ref{fig:coverage} gives the aggregate counts and Figure~\ref{fig:matrix} separates the fault classes.
 
@@ -204,6 +212,9 @@ Numeric-only checking detects 96/336 injected faults (28.6\%); adding schema che
 \end{figure}
 
 The pattern follows the available evidence: a numeric check cannot discover a wrong unit if the metric remains unchanged, and the presence of a chart cannot establish that its values match. Perfect coverage of designed supported mutations does not prove resistance to arbitrary errors or adversarial inputs.
+
+\subsection{Detecting and locating compound faults}
+All three profiles reject all 48 compound faulty reports because every challenged report contains a metric error. Only the full profile identifies every planted path: \CompoundExact/\CompoundBad{} exact localizations and \CompoundFalseAlarms/\CompoundClean{} false alarms on clean controls. The numeric and schema-plus-numeric profiles identify the wrong metric but omit at least one other planted path in all 48 faulty reports. In the consistent wrong-value condition, comparing the chart with the submitted metric alone would accept the pair. Recomputing from the CSV identifies each as wrong. These results describe field localization for specified mutations on reused tasks, not natural error rates.
 
 \FloatBarrier
 \subsection{Preserved pilot outcomes}
@@ -240,6 +251,16 @@ Table~\ref{tab:extension} reports complete-report outcomes from the saved extens
 \end{figure}
 
 \input{study_results_text.tex}
+
+\FloatBarrier
+\subsection{Matched replication at the smaller checkpoint}
+Table~\ref{tab:matched} compares the same 24 tasks. At 0.5B, schema constraints take initial schema validity from 0/24 to 12/24, yet feedback produces no correct numerical mappings in either format. The 1.5B run reaches 19/24 in JSON mode and 18/24 in schema mode after feedback. Complete correctness stays at zero in both runs. The 0.5B run records \SmallAborts{} provider abort and \SmallSkipped{} skipped branches across 144 planned slots, shown separately from the content scores. The runs occurred on different dates, and the observed difference does not establish a general effect of model scale.
+
+\begin{table}[!htbp]\centering\small
+\caption{Matched runs, counts per 24 planned tasks. I, R and F denote initial, self-review and executable feedback. Unavailable includes provider aborts and dependent skips.}
+\label{tab:matched}
+\input{followup_table.tex}
+\end{table}
 
 \FloatBarrier
 \subsection{Field diagnosis and public-data stratum}
@@ -284,31 +305,38 @@ The branches have equal model-call budgets, not equal information, input tokens 
 \subsection{External validity and study amendments}
 The initial study uses small synthetic datasets and fixed templates. The extension adds real observations but remains a narrow benchmark of six explicitly stated operations. Two public country cohorts reuse observations, and related tasks are not statistically independent. National urban definitions, source revisions, derived-share rounding and curated cohort selection limit substantive interpretation. The source snapshot is reproducible, not a guarantee of measurement truth.
 
-The larger pilot and the entire extension follow inspection of earlier outcomes. Their separate protocols and preserved results disclose this adaptive sequence. Failure to acquire the planned 3B model further restricts the extension to one capacity; no comparison with that unavailable model is claimed. Results cannot be presented as an independently preregistered replication. Larger or hosted models, additional task families, genuinely independent datasets and repeated seeds remain future work.
+Each follow-up follows inspection of earlier outcomes. The November scope changed when the planned 3B acquisition failed. The December protocol was committed before the new run and tests a smaller checkpoint as a separate follow-up. Both checkpoints are from the same model family, use one seed and share the same constructed task set. The compound faults reuse those tasks and were designed to exercise known field checks. Larger or hosted models, additional task families, independent datasets and repeated seeds remain future work.
 
 \subsection{What a pass cannot establish}
 The causal mutation keeps every structured field correct while claiming that group membership causes an outcome. All structured checks pass because narrative meaning is outside scope. A second challenge approves a mean contract when a user originally intended a sum: correctly computing the mean also passes. The verifier cannot recover unrecorded intent.
 
 Neither a passing receipt nor a passing schema authenticates authorship, validates a causal design, establishes data quality or proves an entire report true. A useful assurance statement is precise: the selected structured fields agree with the supplied input and approved contract under the recorded policy.
 
+\Needspace{15\baselineskip}
 \section{Reproducibility and engineering quality}
 The core, local demo, receipts and tests require Python 3.10 or later and no third-party runtime libraries. Optional Matplotlib dependencies regenerate figures. Ollama is separately installed for new model calls; model weights and lecturer-owned course materials are not redistributed.
 
-The repository contains source CSVs and hashes, original public downloads and attribution, independent gold values, controlled results, raw model requests/responses, frozen protocols, score-reconstruction scripts, manuscript source and editable slides. The following commands run from the repository root:
+The repository contains the frozen data, reference answers, raw model responses, score-reconstruction scripts and editable documents. Run the checks from the repository root:
+\noindent\begin{minipage}{\linewidth}
 \begin{lstlisting}[style=commands,caption={Offline checks and local demonstration.}]
 python3 -m unittest discover -s tests -v
 python3 scripts/check_results.py
 python3 scripts/check_study.py
+python3 scripts/check_replication.py
+python3 scripts/check_compound.py
+python3 scripts/followup_artifacts.py --check
 python3 -m trustverify.public_data
 python3 -m trustverify.audit replay \
   --csv demo/receipt-example/observations.csv \
   --receipt demo/receipt-example/receipt.json
 python3 -m trustverify.server
 \end{lstlisting}
+\end{minipage}
+
 Tests exercise hand calculations, complete-case exclusion, undefined contracts, chart consistency, known blind spots, independent-oracle agreement, metamorphic properties, saved-call tampering, CSV uploads and receipt replay. Operational failures are distinguished from scored content failures.
 
 \section{Conclusion}
-TrustVerify checks selected claims under an approved analysis contract. It detects all 288 supported controlled mutations while leaving causal prose unchecked. The model experiments distinguish numerical repair, schema compliance and complete-report correctness. Public observations and replayable receipts broaden the evidence. The practical conclusion is to compute supported statistics directly, check every reported field and state the limits of each verification result.
+The full verifier detects all 288 supported single faults and locates every planted field in \CompoundExact/\CompoundBad{} compound faulty reports. The paired runs show how often each checkpoint produces valid structure, how often feedback corrects the numerical mapping, and how rarely those gains propagate to the whole report. The practical design is to compute supported statistics directly, construct the chart from the same result, and verify any fields supplied by a model. A passing receipt records agreement with an approved contract. The interpretation, the choice of contract and the quality of the source observations still require review.
 
 \FloatBarrier
 \clearpage

@@ -1,0 +1,108 @@
+{
+  "request_sha256": "baca04ee121d8d0a74e43c21212c21bd6590d4fdbde6de3bc2d04d6461068eac",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "fc76ef9988892cd8eefe81ecb4001ef60495e086cf10545769760c22fc1f0653",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Sum nonmissing x values.\nApproved contract: {\"op\": \"sum\", \"column\": \"x\", \"unit\": \"points\"}\nCSV:\nx,n,g\n8,4,A\n22,7,B\n12,9,C\n,6,A\n20,,B\n18,4,C\n24,1,A\n26,9,B\n,6,C\n18,4,A\n20,9,B\n15,9,C\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\"metrics\":{\"x\":159,\"y\":159},\"unit\":\"points\",\"rows_used\":10,\"chart\":{\"labels\":[\"x\",\"y\"],\"values\":[159,159]},\"narrative\":\"The sum of nonmissing x values is 159.\"}"
+      },
+      {
+        "role": "user",
+        "content": "Review your initial answer independently. Check the arithmetic, missing values, row count, unit and chart. Return a corrected complete JSON report."
+      }
+    ],
+    "stream": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metrics",
+        "unit",
+        "rows_used",
+        "chart",
+        "narrative"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rows_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "labels",
+            "values"
+          ],
+          "properties": {
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:52:19.285962Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"metrics\":{\"x\":159,\"y\":159},\"unit\":\"points\",\"rows_used\":10,\"chart\":{\"labels\":[\"x\",\"y\"],\"values\":[159,159]},\"narrative\":\"The sum of nonmissing x values is 159.\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 522916042,
+    "load_duration": 951417,
+    "prompt_eval_count": 468,
+    "prompt_eval_cached_count": 411,
+    "prompt_eval_duration": 33661000,
+    "eval_count": 63,
+    "eval_duration": 485675000
+  },
+  "wall_seconds": 0.5240596669973456,
+  "generated_at_utc": "2026-12-06T10:52:19.286560+00:00"
+}

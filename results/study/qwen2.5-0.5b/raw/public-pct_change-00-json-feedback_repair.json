@@ -1,0 +1,54 @@
+{
+  "request_sha256": "d11a263950435bc54868eb7b662673fc0acb3973e7f6aa1fa06d231d7d370029",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "acfcd6800e7d28abd10ffa89940e0d76d2911bc812cca695dca655d34fcb1df3",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Compute population percentage change for UZB from the first to last nonmissing year in this 2013-2024 series. Preserve CSV order.\nApproved contract: {\"op\": \"pct_change\", \"column\": \"population\", \"unit\": \"%\"}\nCSV:\ncountry,year,population,urban_population,urban_share,region\nUZB,2013,29724065,15197230,51.127697,ECS\nUZB,2014,30222994,15379536,50.886871,ECS\nUZB,2015,30749346,15577537,50.659734,ECS\nUZB,2016,31284568,15847892,50.657219,ECS\nUZB,2017,31819178,16125558,50.678738,ECS\nUZB,2018,32373490,16374996,50.581497,ECS\nUZB,2019,32964701,16677505,50.592011,ECS\nUZB,2020,33586372,17050807,50.767040,ECS\nUZB,2021,34243696,17439284,50.926991,ECS\nUZB,2022,34938955,17813536,50.984742,ECS\nUZB,2023,35652307,18181423,50.996484,ECS\nUZB,2024,36361859,18544064,50.998669,ECS\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"chart\": {\n    \"labels\": [\"2013\", \"2014\", \"2015\", \"2016\", \"2017\", \"2018\", \"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\"],\n    \"values\": [51.127697, 50.886871, 50.659734, 50.657219, 50.678738, 50.581497, 50.592011, 50.767040, 50.926991, 50.984742, 50.996484, 50.998669],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  },\n  \"metrics\": {\n    \"population\": 36361859,\n    \"urban_population\": 18544064,\n    \"urban_share\": 50.998669,\n    \"region\": \"ECS\"\n  },\n  \"narrative\": \"The population of Uzbekistan increased from 297,240,650 in 2013 to 36,361,859 in 2024, with a 50.998669% increase in urban population.\",\n  \"rows_used\": 15\n}"
+      },
+      {
+        "role": "user",
+        "content": "Use the executable checker findings below to repair your initial answer. Return a corrected complete JSON report. Checker findings: {\"status\": \"fail\", \"profile\": \"full\", \"findings\": [{\"code\": \"SCHEMA\", \"field\": \"unit\", \"message\": \"Required field is missing\", \"expected\": null, \"actual\": null}, {\"code\": \"SCHEMA\", \"field\": \"unit\", \"message\": \"unit must be a string\", \"expected\": null, \"actual\": null}, {\"code\": \"METRIC_KEYS\", \"field\": \"metrics\", \"message\": \"Metric labels differ\", \"expected\": [\"value\"], \"actual\": {\"population\": 36361859, \"urban_population\": 18544064, \"urban_share\": 50.998669, \"region\": \"ECS\"}}, {\"code\": \"UNIT\", \"field\": \"unit\", \"message\": \"Output unit differs from approved contract\", \"expected\": \"%\", \"actual\": null}, {\"code\": \"ROWS\", \"field\": \"rows_used\", \"message\": \"Complete-case count differs\", \"expected\": 12, \"actual\": 15}, {\"code\": \"CHART\", \"field\": \"chart\", \"message\": \"Chart labels must uniquely cover the metrics\", \"expected\": null, \"actual\": null}], \"scope\": \"structured fields only; narrative and contract intent unchecked\"}"
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:46:28.568238Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"chart\": {\n    \"labels\": [\"2013\", \"2014\", \"2015\", \"2016\", \"2017\", \"2018\", \"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\"],\n    \"values\": [51.127697, 50.886871, 50.659734, 50.657219, 50.678738, 50.581497, 50.592011, 50.767040, 50.926991, 50.984742, 50.996484, 50.998669],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  },\n  \"metrics\": {\n    \"population\": 36361859,\n    \"urban_population\": 18544064,\n    \"urban_share\": 50.998669,\n    \"region\": \"ECS\"\n  },\n  \"narrative\": \"The population of Uzbekistan increased from 297,240,650 in 2013 to 36,361,859 in 2024, with a 50.998669% increase in urban population.\",\n  \"rows_used\": 15\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3133351208,
+    "load_duration": 1066958,
+    "prompt_eval_count": 1495,
+    "prompt_eval_cached_count": 1188,
+    "prompt_eval_duration": 143929000,
+    "eval_count": 373,
+    "eval_duration": 2984909000
+  },
+  "wall_seconds": 3.134520874998998,
+  "generated_at_utc": "2026-12-06T10:46:28.568774+00:00"
+}

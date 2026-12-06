@@ -45,4 +45,16 @@ remain scored. These are separate observations from the original pilot.
 
 The planned additional 3B capacity was not acquired or run. The realized-scope note
 in `docs/extension_execution_note.md` preserves the timing and reason for this reduction.
-The repository has 288 actual saved model calls in total, not the larger planned count.
+The November release contained 288 actual calls across the pilot and extension.
+
+## December follow-up
+
+`study/qwen2.5-0.5b/` contains 143 completed responses on the matched tasks,
+formats and conditions, plus one recorded provider abort. Across both paired runs
+and the pilot, 431 responses out of 432 planned slots were completed.
+`availability.json` keeps unavailable slots separate from incorrect answers.
+`compound_validation.json` archives 72 separate controlled candidates, their
+planted paths and the verdicts from all three profiles. It contains no model calls.
+Recompute it with `python3 scripts/check_compound.py`.
+
+See the [frozen follow-up protocol](../docs/followup_protocol.md) and [execution note](../docs/replication_execution_note.md).

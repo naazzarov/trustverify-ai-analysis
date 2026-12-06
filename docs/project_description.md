@@ -38,17 +38,22 @@ mean; replay succeeds while reproducing a failed verdict.
 |---|---|
 | Controlled coverage | 48 clean reports and 336 faults across seven mutation classes; checker ablations |
 | Original model pilot | 24 synthetic tasks/model; Qwen2.5 0.5B and 1.5B; 144 actual calls |
-| Paired extension | 24 new tasks, half public World Bank data; 1.5B; JSON/schema formats × initial/review/feedback; 144 actual calls |
+| November paired run | 24 tasks, half public World Bank data; 1.5B; 144 calls across two formats and three conditions |
+| December replication | Same tasks and settings at 0.5B; 143 responses, one provider abort |
+| Compound challenge | 24 reused tasks; 24 clean controls and 48 candidates with two or four faulty fields |
 | Deterministic baseline | Agreement with independent SQLite on all 60 synthetic and 12 public tasks |
 
 Full checking detects 288/288 supported structured mutations and misses all 48 narrative
-mutations, with 0/48 clean false alarms. The extension gives initial schema validity of
+mutations, with 0/48 clean false alarms. The compound challenge detects all 48 faulty
+candidates under each profile. Only full verification identifies every planted path
+in all 48, with 0/24 clean false alarms. The 1.5B run gives initial schema validity of
 20/24 in JSON mode and 23/24 with schema constraints. Feedback repairs 19/24 and 18/24
 numeric mappings respectively, yet complete correctness stays 0/24 in every condition.
 Only 1/24 feedback charts agrees in either format. All failures and truncations remain scored.
 
 The extension planned a second, 3B capacity; acquisition did not complete. Its scope was
 reduced after 1.5B results were available, as recorded in `extension_execution_note.md`.
+The December replication compares the 1.5B and 0.5B checkpoints on the same tasks.
 No 3B experiment or general model-capacity conclusion is claimed.
 
 ## Contribution and limits
@@ -61,6 +66,6 @@ rendered-chart geometry, data accuracy and the scientific appropriateness of the
 
 ## Delivered artifacts
 
-The repository contains the source, 33 tests, public-data snapshot and provenance, all 288
-raw model calls, English SCU-format LaTeX/PDF report, 22-slide editable presentation,
+The repository contains the source, 33 tests, public-data snapshot and provenance, all 431
+completed model responses and one provider abort record, English SCU-format LaTeX/PDF report, 24-slide editable presentation,
 fixed-layout slides, literature review, protocols, result checkers and demonstration guide.

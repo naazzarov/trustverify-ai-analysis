@@ -1,0 +1,108 @@
+{
+  "request_sha256": "5845873a2ccfd3b0968380c9c77003ae6e60815b69264ed8060cd8e7229c8e62",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "bd748ab2f069599731b1bbafc397241c7d396991eb2cd65bf6900396471622b4",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Sum population across the listed countries in 2024.\nApproved contract: {\"op\": \"sum\", \"column\": \"population\", \"unit\": \"people\"}\nCSV:\ncountry,year,population,urban_population,urban_share,region\nARG,2024,45696159,42165780,92.274233,LCN\nBGD,2024,173562364,56717264,32.678320,SAS\nCOL,2024,52886363,41526944,78.521081,LCN\nETH,2024,132059767,31195533,23.622284,SSF\nGBR,2024,69281000,57671551,83.242954,ECS\nGEO,2024,3812518,2328646,61.078951,ECS\nITA,2024,58952704,41033884,69.604753,ECS\nJPN,2024,123975371,114293108,92.190172,EAS\nLKA,2024,21916000,4448882,20.299699,SAS\nTUR,2024,85518661,76406060,89.344313,ECS\nVNM,2024,100987686,38870231,38.490070,EAS\nZAF,2024,64007187,40767329,63.691799,SSF\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"metrics\": {\n    \"population\": 100987686,\n    \"urban_population\": 38870231,\n    \"region\": 63.691799\n  },\n  \"unit\": \"people\",\n  \"rows_used\": 10,\n  \"chart\": {\n    \"labels\": [\"population\", \"urban_population\", \"region\"],\n    \"values\": [100987686, 38870231, 63.691799]\n  },\n  \"narrative\": \"This chart shows the population of each country in 2024 across the specified regions. The values are in people. The chart is organized by the specified labels. \"\n}"
+      },
+      {
+        "role": "user",
+        "content": "Review your initial answer independently. Check the arithmetic, missing values, row count, unit and chart. Return a corrected complete JSON report."
+      }
+    ],
+    "stream": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metrics",
+        "unit",
+        "rows_used",
+        "chart",
+        "narrative"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rows_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "labels",
+            "values"
+          ],
+          "properties": {
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:52:00.996409Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"metrics\": {\n    \"population\": 100987686,\n    \"urban_population\": 38870231,\n    \"region\": 63.691799\n  },\n  \"unit\": \"people\",\n  \"rows_used\": 10,\n  \"chart\": {\n    \"labels\": [\"population\", \"urban_population\", \"region\"],\n    \"values\": [100987686, 38870231, 63.691799]\n  },\n  \"narrative\": \"This chart shows the population of each country in 2024 across the specified regions. The values are in people. The chart is organized by the specified labels. \"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1354536833,
+    "load_duration": 1157417,
+    "prompt_eval_count": 983,
+    "prompt_eval_cached_count": 951,
+    "prompt_eval_duration": 24316000,
+    "eval_count": 170,
+    "eval_duration": 1325709000
+  },
+  "wall_seconds": 1.3561965839980985,
+  "generated_at_utc": "2026-12-06T10:52:00.997251+00:00"
+}

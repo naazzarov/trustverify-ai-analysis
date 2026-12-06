@@ -1,0 +1,108 @@
+{
+  "request_sha256": "7d08a8095a725fa40d4bb0f38c41eba2c4574503315b4b1a99553bbd042cccdb",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "b9d15f40c6c5ec31bff69f585c4454f6d8a76b3cf2e19f5fa2afaf65f365da8e",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Compute the population-weighted mean of urban_share in 2024, using only complete observations.\nApproved contract: {\"op\": \"weighted_mean\", \"column\": \"urban_share\", \"unit\": \"%\", \"weight\": \"population\"}\nCSV:\ncountry,year,population,urban_population,urban_share,region\nBRA,2024,211998573,186337958,87.895855,LCN\nCHN,2024,1408975000,928439823,65.894698,EAS\nDEU,2024,83516593,68501264,82.021143,ECS\nFRA,2024,68551653,54018685,78.799974,ECS\nIDN,2024,283487931,166551891,58.750964,EAS\nIND,2024,1450935791,513325082,35.378897,SAS\nKAZ,2024,20592571,12782330,62.072531,ECS\nKEN,2024,56432944,17998601,31.893784,SSF\nMEX,2024,130861007,104366731,79.753880,LCN\nNGA,2024,232679478,146531222,62.975568,SSF\nPAK,2024,251269164,98430767,39.173437,MEA\nUZB,2024,36361859,18544064,50.998669,ECS\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"metrics\": {\n    \"urban_share\": 65.894698\n  },\n  \"unit\": \"%\",\n  \"rows_used\": 10,\n  \"chart\": {\n    \"labels\": [\"region\"],\n    \"values\": [65.894698]\n  },\n  \"narrative\": \"The population-weighted mean of urban_share in 2024 is 65.894698%. This value represents the average urban share across all regions in 2024, based on the given \"\n\n}"
+      },
+      {
+        "role": "user",
+        "content": "Review your initial answer independently. Check the arithmetic, missing values, row count, unit and chart. Return a corrected complete JSON report."
+      }
+    ],
+    "stream": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metrics",
+        "unit",
+        "rows_used",
+        "chart",
+        "narrative"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rows_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "labels",
+            "values"
+          ],
+          "properties": {
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:52:39.65168Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"metrics\": {\n    \"urban_share\": 65.894698\n  },\n  \"unit\": \"%\",\n  \"rows_used\": 10,\n  \"chart\": {\n    \"labels\": [\"region\"],\n    \"values\": [65.894698]\n  },\n  \"narrative\": \"The population-weighted mean of urban_share in 2024 is 65.894698%. This value represents the average urban share across all regions in 2024, based on the given \"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1028713416,
+    "load_duration": 1947750,
+    "prompt_eval_count": 969,
+    "prompt_eval_cached_count": 930,
+    "prompt_eval_duration": 44504000,
+    "eval_count": 125,
+    "eval_duration": 978884000
+  },
+  "wall_seconds": 1.0301552080018155,
+  "generated_at_utc": "2026-12-06T10:52:39.652585+00:00"
+}

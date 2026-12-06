@@ -44,10 +44,11 @@ assertion remains unsupported. This is an intentional demonstration of the tool'
 
 - [Final report PDF](paper/main.pdf) and [editable LaTeX source](paper/main.tex)
 - [PowerPoint presentation](presentation/TrustVerify-Dark-Defense.pptx), [matching PDF slides](presentation/main.pdf) and [speaker notes](docs/presentation_guide.md)
-- [Project description](docs/project_description.md)
+- [Project description](docs/project_description.md) and a [short defense cue card](docs/defense_cue_card.md)
 - [Original protocol](docs/protocol.md), [paired extension protocol](docs/protocol_v2.md), [realized scope](docs/extension_execution_note.md) and [dataset card](docs/dataset_card.md)
 - [Course rubric evidence map](docs/course_alignment.md)
-- [Actual recorded results](results/): 144 original pilot calls and [144 extension calls](results/study/qwen2.5-1.5b/)
+- [Actual recorded results](results/): 144 pilot calls, [144 November calls](results/study/qwen2.5-1.5b/) and [143 December responses and one provider abort](results/study/qwen2.5-0.5b/availability.json)
+- [December protocol](docs/followup_protocol.md) and [compound-fault evidence](results/compound_validation.json)
 - [Recent literature review](docs/literature_review.md), [public-data provenance](data/public/README.md) and [evidence receipts](docs/evidence_receipts.md)
 - [Reliability boundaries](docs/limitations.md)
 
@@ -87,10 +88,21 @@ The three extra schema-valid initial outputs do not establish a general formatti
 The complete-report endpoint has a floor effect. Reported numeric agreement uses the
 specified absolute/relative tolerance, not exact equality for population counts.
 
-**Total actual saved model calls: 288.** The extension originally planned an additional
-3B model; its download could not be completed and verified. No 3B run is claimed.
+**431 completed model responses from 432 planned slots.** The December follow-up
+repeats the paired tasks, prompts and settings at 0.5B. It returns 143 responses
+with one repeated-token provider abort in JSON-mode self-review. The abort is
+recorded separately and has no content score. Initial schema validity is 0/24 in
+JSON mode and 12/24 with constraints. Neither feedback branch produces a correct
+metric mapping at 0.5B, compared with 19/24 and 18/24 at 1.5B. The comparison is
+limited to these two Qwen2.5 checkpoints. No 3B run was completed.
 The [execution note](docs/extension_execution_note.md) records this reduction after
-1.5B results were available; the extension is not presented as a result-blind preregistration.
+1.5B results were available; the November extension predates the separately frozen December protocol.
+
+In the compound challenge, all three checker profiles rejected all 48 faulty candidates.
+Only full verification identified every planted field in all 48, with zero false alarms
+on 24 clean controls. A metric and a chart can agree on the same wrong value. Exact
+localization requires checking both against the source CSV. These designed faults reuse
+the paired tasks and are not natural error rates.
 
 ![Schema compliance and numerical repair](paper/figures/schema_vs_truth.png)
 
@@ -154,15 +166,19 @@ Both review branches start from the same initial response and get one additional
 the same token limit. The second model is explicitly a capacity-check amendment after the
 first pilot, with unchanged prompts. It is not a separately preregistered replication.
 
-### Recheck the completed extension offline
+### Recheck both matched runs and the compound challenge offline
 
 ```bash
 python3 -m trustverify.public_data
 python3 scripts/check_study.py
+python3 scripts/check_replication.py
+python3 scripts/check_compound.py
+python3 scripts/followup_artifacts.py --check
 ```
 
 These verify the frozen source hashes, regenerate 12 public-data tasks, check independent
-SQLite agreement and reconstruct all 144 saved extension requests and scores. To repeat
+SQLite agreement, reconstruct the 288 planned matched-run requests and verify the
+287 returned responses and the separate availability record. To repeat
 model generation, use a new directory and retain the archived results:
 
 ```bash
@@ -170,7 +186,8 @@ python3 -m trustverify.study --model qwen2.5:1.5b --output results/new-extension
 ```
 
 The original protocol and planned second capacity are retained in
-[protocol_v2.md](docs/protocol_v2.md); actual completed scope is recorded separately.
+[protocol_v2.md](docs/protocol_v2.md). The later 0.5B run and compound challenge follow
+the [December protocol](docs/followup_protocol.md).
 
 ## Check a custom report
 
@@ -216,7 +233,7 @@ xelatex main
 
 The report adapts the supplied SCU course-paper template in English: A4 paper, 2.5 cm side margins, 2.75 cm top and 3 cm bottom margins, 12-point text, 1.5 line spacing, centered section headings and GB/T 7714 numerical references. The formal cover uses English labels. Public copies contain the author name; the submission edition also includes the student number.
 
-The research presentation has 18 main slides and four appendices. It uses Avenir Next for headings and body text and Menlo for syntax-highlighted code. Blue and periwinkle identify the two generation modes, while amber marks discrepancies. The cover pairs the supplied SCU wordmark in red with the English university name. All four charts and eight tables are editable. The deck includes embedded chart workbooks and speaker notes. The PDF preserves the layout for viewing. [Slide source and rebuild instructions](presentation/source/)
+The research presentation has 18 main slides and six appendix slides. It uses Avenir Next for headings and body text and Menlo for syntax-highlighted code. Blue and periwinkle identify the two generation modes, while amber marks discrepancies. The cover pairs the supplied SCU wordmark in red with the English university name. All four charts and ten tables are editable. The deck includes embedded chart workbooks and speaker notes. The PDF preserves the layout for viewing. [Slide source and rebuild instructions](presentation/source/)
 
 ## Research foundations
 

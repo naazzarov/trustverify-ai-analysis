@@ -1,0 +1,46 @@
+{
+  "request_sha256": "ab0a7f4c27750c2759722a1e3e0abaf1ca9c7ba22fac0db2d85967af673dbcf9",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "6f4efb993578db29397a4f31cccf67d9401114ff0c11fb293e4557718fd83dd6",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Sum nonmissing x by g, excluding empty groups; sort labels alphabetically.\nApproved contract: {\"op\": \"group_sum\", \"column\": \"x\", \"unit\": \"points\", \"group\": \"g\"}\nCSV:\nx,n,g\n13,8,A\n5,5,B\n16,9,C\n,3,A\n23,,B\n8,4,C\n5,4,A\n12,1,B\n,4,C\n15,6,A\n7,6,B\n3,2,C\n"
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:44:50.438478Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"chart\":{\"labels\":[\"g\"],\"values\":[13,23,15,8,12,7,3],\"type\":\"bar\",\"narrative\":\"Sum nonmissing x by g, excluding empty groups; sort labels alphabetically.\",\"rows_used\":10,\"unit\":\"points\"},\"metrics\":{\"x\":[13,5,16,8,23,7,3,5,12,15,7,3,23,15,8,16,5,13,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15,8,16,5,13,15"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4049268375,
+    "load_duration": 2935000,
+    "prompt_eval_count": 382,
+    "prompt_eval_cached_count": 266,
+    "prompt_eval_duration": 69253000,
+    "eval_count": 512,
+    "eval_duration": 3968780000
+  },
+  "wall_seconds": 4.051086791998387,
+  "generated_at_utc": "2026-12-06T10:44:50.439312+00:00"
+}

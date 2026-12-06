@@ -1,0 +1,54 @@
+{
+  "request_sha256": "94f1a6412a8d24df04e3961ec0a8ff746c5334269a7290e7802585bfa0cdf887",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "d235c087e6c6666cca2aafd0adffd18a0245700b08d62f7afd3fb13c370390cb",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Compute the arithmetic mean of nonmissing x values.\nApproved contract: {\"op\": \"mean\", \"column\": \"x\", \"unit\": \"points\"}\nCSV:\nx,n,g\n19,1,A\n4,7,B\n22,6,C\n,2,A\n13,,B\n24,8,C\n8,8,A\n5,4,B\n,3,C\n27,4,A\n17,5,B\n4,8,C\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"chart\": {\n    \"labels\": [\"A\", \"B\", \"C\"],\n    \"values\": [19, 4, 24],\n    \"type\": \"bar\"\n  },\n  \"metrics\": {\n    \"A\": 19,\n    \"B\": 4,\n    \"C\": 24,\n    \"n\": 4,\n    \"rows_used\": 10,\n    \"unit\": \"points\"\n  },\n  \"narrative\": \"The arithmetic mean of the nonmissing x values is 19.5.\",\n  \"rows_used\": 10,\n  \"chart\": {\n    \"labels\": [\"A\", \"B\", \"C\"],\n    \"values\": [19, 4, 24],\n    \"type\": \"bar\"\n  }\n}"
+      },
+      {
+        "role": "user",
+        "content": "Review your initial answer independently. Check the arithmetic, missing values, row count, unit and chart. Return a corrected complete JSON report."
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:45:50.763014Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"chart\": {\n    \"labels\": [\"A\", \"B\", \"C\"],\n    \"values\": [19, 4, 24],\n    \"type\": \"bar\"\n  },\n  \"metrics\": {\n    \"A\": 19,\n    \"B\": 4,\n    \"C\": 24,\n    \"n\": 4,\n    \"rows_used\": 10,\n    \"unit\": \"points\"\n  },\n  \"narrative\": \"The arithmetic mean of the nonmissing x values is 19.5.\",\n  \"rows_used\": 10,\n  \"chart\": {\n    \"labels\": [\"A\", \"B\", \"C\"],\n    \"values\": [19, 4, 24],\n    \"type\": \"bar\"\n  }\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1373205834,
+    "load_duration": 945042,
+    "prompt_eval_count": 578,
+    "prompt_eval_cached_count": 541,
+    "prompt_eval_duration": 32223000,
+    "eval_count": 172,
+    "eval_duration": 1336781000
+  },
+  "wall_seconds": 1.3748084580001887,
+  "generated_at_utc": "2026-12-06T10:45:50.764054+00:00"
+}

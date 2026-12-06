@@ -12,10 +12,14 @@ pilot:
 figures:
 	python3 scripts/make_figures.py
 	python3 scripts/study_artifacts.py
+	python3 scripts/followup_artifacts.py
 
 check:
 	python3 scripts/check_results.py
 	python3 scripts/check_study.py
+	python3 scripts/check_replication.py
+	python3 scripts/check_compound.py
+	python3 scripts/followup_artifacts.py --check
 public-data:
 	python3 -m trustverify.public_data
 report:

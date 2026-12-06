@@ -1,0 +1,54 @@
+{
+  "request_sha256": "6a6c7d26ff1791315eec4225e525184a8073bd4af0d72b85c258bcbc55f7a4e9",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "c5270bc0c76164dfd68ab8e361ee0400639a682834d8b6386f1e136a5842e1b0",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Compute 100 * sum(urban_population) / sum(population) for the listed 2024 countries, using complete observations.\nApproved contract: {\"op\": \"ratio\", \"column\": \"urban_population\", \"unit\": \"%\", \"denominator\": \"population\"}\nCSV:\ncountry,year,population,urban_population,urban_share,region\nARG,2024,45696159,42165780,92.274233,LCN\nBGD,2024,173562364,56717264,32.678320,SAS\nCOL,2024,52886363,41526944,78.521081,LCN\nETH,2024,132059767,31195533,23.622284,SSF\nGBR,2024,69281000,57671551,83.242954,ECS\nGEO,2024,3812518,2328646,61.078951,ECS\nITA,2024,58952704,41033884,69.604753,ECS\nJPN,2024,123975371,114293108,92.190172,EAS\nLKA,2024,21916000,4448882,20.299699,SAS\nTUR,2024,85518661,76406060,89.344313,ECS\nVNM,2024,100987686,38870231,38.490070,EAS\nZAF,2024,64007187,40767329,63.691799,SSF\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"chart\": {\n    \"labels\": [\"urban_population\", \"population\"],\n    \"values\": [42165780, 56717264],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  },\n  \"metrics\": {\n    \"urban_population\": 42165780,\n    \"population\": 56717264,\n    \"narrative\": \"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\n    \"rows_used\": 2024,\n    \"unit\": \"%\"\n  },\n  \"narrative\": \"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\n  \"rows_used\": 2024,\n  \"chart\": {\n    \"labels\": [\"urban_population\", \"population\"],\n    \"values\": [42165780, 56717264],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  }\n}"
+      },
+      {
+        "role": "user",
+        "content": "Use the executable checker findings below to repair your initial answer. Return a corrected complete JSON report. Checker findings: {\"status\": \"fail\", \"profile\": \"full\", \"findings\": [{\"code\": \"SCHEMA\", \"field\": \"unit\", \"message\": \"Required field is missing\", \"expected\": null, \"actual\": null}, {\"code\": \"SCHEMA\", \"field\": \"unit\", \"message\": \"unit must be a string\", \"expected\": null, \"actual\": null}, {\"code\": \"METRIC_KEYS\", \"field\": \"metrics\", \"message\": \"Metric labels differ\", \"expected\": [\"value\"], \"actual\": {\"urban_population\": 42165780, \"population\": 56717264, \"narrative\": \"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\", \"rows_used\": 2024, \"unit\": \"%\"}}, {\"code\": \"UNIT\", \"field\": \"unit\", \"message\": \"Output unit differs from approved contract\", \"expected\": \"%\", \"actual\": null}, {\"code\": \"ROWS\", \"field\": \"rows_used\", \"message\": \"Complete-case count differs\", \"expected\": 12, \"actual\": 2024}, {\"code\": \"CHART\", \"field\": \"chart\", \"message\": \"Chart labels must uniquely cover the metrics\", \"expected\": null, \"actual\": null}], \"scope\": \"structured fields only; narrative and contract intent unchecked\"}"
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:48:08.247275Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"chart\": {\n    \"labels\": [\"urban_population\", \"population\"],\n    \"values\": [42165780, 56717264],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  },\n  \"metrics\": {\n    \"urban_population\": 42165780,\n    \"population\": 56717264,\n    \"narrative\": \"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\n    \"rows_used\": 2024,\n    \"unit\": \"%\"\n  },\n  \"narrative\": \"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\n  \"rows_used\": 2024,\n  \"chart\": {\n    \"labels\": [\"urban_population\", \"population\"],\n    \"values\": [42165780, 56717264],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  }\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2326727458,
+    "load_duration": 1120000,
+    "prompt_eval_count": 1418,
+    "prompt_eval_cached_count": 1067,
+    "prompt_eval_duration": 156887000,
+    "eval_count": 267,
+    "eval_duration": 2163673000
+  },
+  "wall_seconds": 2.32799787499971,
+  "generated_at_utc": "2026-12-06T10:48:08.248006+00:00"
+}

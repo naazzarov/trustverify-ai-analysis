@@ -1,0 +1,54 @@
+{
+  "request_sha256": "2a3cad519e1da05ea0a48140552e124769f5a7c6db49a5f6f94cdd42ce35a9d6",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "bdf80a82c3d353b5a8e4a93a2e76434f69c1415fe2723fb17120246818a102b8",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Sum the listed 2024 country populations by World Bank region code; use region codes as metric keys.\nApproved contract: {\"op\": \"group_sum\", \"column\": \"population\", \"unit\": \"people\", \"group\": \"region\"}\nCSV:\ncountry,year,population,urban_population,urban_share,region\nARG,2024,45696159,42165780,92.274233,LCN\nBGD,2024,173562364,56717264,32.678320,SAS\nCOL,2024,52886363,41526944,78.521081,LCN\nETH,2024,132059767,31195533,23.622284,SSF\nGBR,2024,69281000,57671551,83.242954,ECS\nGEO,2024,3812518,2328646,61.078951,ECS\nITA,2024,58952704,41033884,69.604753,ECS\nJPN,2024,123975371,114293108,92.190172,EAS\nLKA,2024,21916000,4448882,20.299699,SAS\nTUR,2024,85518661,76406060,89.344313,ECS\nVNM,2024,100987686,38870231,38.490070,EAS\nZAF,2024,64007187,40767329,63.691799,SSF\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"chart\": {\n    \"labels\": [\"LCN\", \"SAS\", \"LCN\", \"SSF\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS\", \"ECS"
+      },
+      {
+        "role": "user",
+        "content": "Use the executable checker findings below to repair your initial answer. Return a corrected complete JSON report. Checker findings: {\"status\": \"fail\", \"profile\": \"full\", \"findings\": [{\"code\": \"SCHEMA\", \"field\": \"$\", \"message\": \"Report must be a JSON object\", \"expected\": null, \"actual\": null}], \"scope\": \"structured fields only\"}"
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:44:42.019549Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"additionalProperties\": false, \"properties\": {\"metrics\": {\"type\": \"number\", \"minProperties\": 1, \"maxProperties\": 1, \"description\": \"The metric keys used in the chart.\", \"default\": null, \"description2\": \"The metric keys used in the chart.\", \"type\": \"object\", \"description3\": \"The metric keys used in the chart.\", \"description4\": \"The metric keys used in the chart.\", \"description5\": \"The metric keys used in the chart.\", \"description6\": \"The metric keys used in the chart.\", \"description7\": \"The metric keys used in the chart.\", \"description8\": \"The metric keys used in the chart.\", \"description9\": \"The metric keys used in the chart.\", \"description10\": \"The metric keys used in the chart.\", \"description11\": \"The metric keys used in the chart.\", \"description12\": \"The metric keys used in the chart.\", \"description13\": \"The metric keys used in the chart.\", \"description14\": \"The metric keys used in the chart.\", \"description15\": \"The metric keys used in the chart.\", \"description16\": \"The metric keys used in the chart.\", \"description17\": \"The metric keys used in the chart.\", \"description18\": \"The metric keys used in the chart.\", \"description19\": \"The metric keys used in the chart.\", \"description20\": \"The metric keys used in the chart.\", \"description21\": \"The metric keys used in the chart.\", \"description22\": \"The metric keys used in the chart.\", \"description23\": \"The metric keys used in the chart.\", \"description24\": \"The metric keys used in the chart.\", \"description25\": \"The metric keys used in the chart.\", \"description26\": \"The metric keys used in the chart.\", \"description27\": \"The metric keys used in the chart.\", \"description28\": \"The metric keys used in the chart.\", \"description29\": \"The metric keys used in the chart.\", \"description30\": \"The metric keys used in the chart.\", \"description31\": \"The metric keys used in the chart.\", \"description32\": \"The metric keys used in the chart.\", \"description33\": \"The metric keys used in the chart.\", \"description34\": \"The metric keys used in the chart.\", \"description3"
+    },
+    "done": true,
+    "done_reason": "length",
+    "total_duration": 4139574125,
+    "load_duration": 7479500,
+    "prompt_eval_count": 1395,
+    "prompt_eval_cached_count": 1305,
+    "prompt_eval_duration": 63232000,
+    "eval_count": 512,
+    "eval_duration": 4064267000
+  },
+  "wall_seconds": 4.148442082998372,
+  "generated_at_utc": "2026-12-06T10:44:42.021060+00:00"
+}

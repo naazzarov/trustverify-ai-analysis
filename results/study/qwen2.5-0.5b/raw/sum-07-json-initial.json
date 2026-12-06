@@ -1,0 +1,46 @@
+{
+  "request_sha256": "7faa3be390cbb0c9b27136f29fd630baa4c1c4ed31076c7884ff21b32ee13ab4",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "e997432eb40f97eeccc558b06e69f6df0be5b82a5ea0e0e6fb06a66c4a99b17e",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Sum nonmissing x values.\nApproved contract: {\"op\": \"sum\", \"column\": \"x\", \"unit\": \"points\"}\nCSV:\nx,n,g\n6,1,A\n9,4,B\n8,6,C\n,4,A\n13,,B\n3,1,C\n25,6,A\n11,5,B\n,2,C\n18,7,A\n17,3,B\n6,5,C\n"
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:52:28.136049Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"chart\": {\n    \"labels\": [\"x\", \"g\"],\n    \"values\": [6, 1, 4, 6, 4, 13, 3, 25, 11, 2, 18, 17, 6, 5],\n    \"unit\": \"points\",\n    \"rows_used\": 18,\n    \"narrative\": \"The sum of nonmissing x values is 18.\",\n    \"metrics\": 18,\n    \"unit\": \"points\"\n  },\n  \"metrics\": 18,\n  \"narrative\": \"The sum of nonmissing x values is 18.\",\n  \"rows_used\": 18,\n  \"unit\": \"points\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1287994125,
+    "load_duration": 854000,
+    "prompt_eval_count": 365,
+    "prompt_eval_cached_count": 364,
+    "prompt_eval_duration": 19184000,
+    "eval_count": 164,
+    "eval_duration": 1264853000
+  },
+  "wall_seconds": 1.288993833000859,
+  "generated_at_utc": "2026-12-06T10:52:28.136612+00:00"
+}

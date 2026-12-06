@@ -1,6 +1,6 @@
 # Presentation and demonstration guide
 
-The deck has **18 main slides and four appendices**. Speaker notes are embedded in the
+The deck has **18 main slides and six appendix slides**. Speaker notes are embedded in the
 PowerPoint. Allow approximately 12–15 minutes for the main explanation and a short demo;
 this is a rehearsal suggestion, not a course-imposed duration. Adapt to the allotted slot.
 
@@ -10,12 +10,12 @@ this is a rehearsal suggestion, not a course-imposed duration. Adapt to the allo
 |---|---|---:|
 | 1–3 | Introduce the problem using 266.71% versus 263.46%, then define the contract | 2 min |
 | 4–5 | Explain independent computation and the three distinct evidence sources | 1 min |
-| 6–8 | Controlled coverage, narrative blind spot and preserved pilot floor effect | 2 min |
-| 9–10 | Paired extension design, frozen World Bank snapshot and two output formats | 1.5 min |
+| 6–8 | Single-fault coverage, then compound error localization | 2 min |
+| 9–10 | Matched task design and both checkpoints | 1.5 min |
 | 11–14 | Distinguish schema validity, numeric repair, chart agreement and complete correctness | 2 min |
 | 15–16 | Show a retained model failure and the replayable receipt contribution | 1.5 min |
 | 17–18 | State assurance boundaries and the measured conclusion | 1 min |
-| 19–22 | Optional references, paired statistics, reproduction commands and formulas | Q&A |
+| 19–24 | References, paired statistics, reproduction, operations, original pilot and data provenance | Q&A |
 
 Opening: “I studied how to verify selected claims in an AI-generated analysis. The
 software recomputes an approved contract and checks numbers, units, valid-row counts
@@ -45,7 +45,7 @@ scientific intent or narrative claims.”
 python3 -m trustverify.audit replay --csv demo/receipt-example/observations.csv   --receipt demo/receipt-example/receipt.json
 ```
 
-Replay should say `replay_ok: true` while the recorded verification status is `fail`.
+Replay prints `"replayed": true` while the recorded verification status is `"fail"`.
 They answer different questions: whether the computation reproduces and whether the
 candidate agrees with that computation.
 
@@ -62,7 +62,7 @@ Feedback can include recomputed expected values. They come from the production c
 not the evaluator gold file, but they are substantive external information. Equal-call
 review controls the number of generations, not the information available to each system.
 
-**Why do all complete reports fail?**
+**Why do all complete reports fail in the 1.5B run?**
 
 The endpoint requires simultaneous agreement of schema, metrics, unit, rows and chart.
 Only one feedback chart per format matches. In mean-06 the metric changes from 5.6 to
@@ -77,9 +77,18 @@ metric-key identities, correct units or chart/metric equality.
 
 **What happened to the planned 3B model?**
 
-The model download could not be completed and verified. Only 1.5B was run in the
-extension. This reduction was recorded after those outcomes were available. The original
-pilot separately contains 0.5B and 1.5B results; total actual saved calls are 288.
+The 3B download could not be verified. The November run used 1.5B, and the
+December follow-up tests the already installed 0.5B checkpoint under the same
+conditions. Both are Qwen2.5. This is evidence about two checkpoints on these
+tasks, not a test of a general scaling claim. Show provider aborts separately
+from returned but incorrect reports.
+
+**How is the compound study different from the first one?**
+
+Every compound case includes a wrong metric, so even the simplest profile can
+reject it. Only the full profile reports every planted field in all 48 cases.
+In one condition, the chart and metric agree with each other on the same
+wrong value. The independent CSV recomputation is what exposes the error.
 
 **Do public data make the benchmark realistic?**
 

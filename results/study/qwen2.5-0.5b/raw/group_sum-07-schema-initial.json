@@ -1,0 +1,100 @@
+{
+  "request_sha256": "4e22a59fd9a39e9f91aa0bd6765640bbca7b6ac611547fad39822bbacfe2d19e",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "53335cb5eb6caea62267e21ab511ce55dd650bcbcae24dc7e8e7e64ffa8da2f2",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Sum nonmissing x by g, excluding empty groups; sort labels alphabetically.\nApproved contract: {\"op\": \"group_sum\", \"column\": \"x\", \"unit\": \"points\", \"group\": \"g\"}\nCSV:\nx,n,g\n27,3,A\n18,7,B\n11,4,C\n,6,A\n12,,B\n22,9,C\n15,9,A\n18,5,B\n,4,C\n14,9,A\n10,1,B\n13,4,C\n"
+      }
+    ],
+    "stream": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metrics",
+        "unit",
+        "rows_used",
+        "chart",
+        "narrative"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rows_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "labels",
+            "values"
+          ],
+          "properties": {
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:45:11.980891Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"metrics\":{\"x\":13.333333,\"g\":2,\"n\":3},\"unit\":\"points\",\"rows_used\":10,\"chart\":{\"labels\":[\"A\",\"B\",\"C\"],\"values\":[27,18,11,6,12,14,10,13,15,18]},\"narrative\":\"Sum nonmissing x by g, excluding empty groups; sort labels alphabetically. x values: 27, 18, 11, 6, 12, 14, 10, 13, 15, 18.\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1259699958,
+    "load_duration": 866875,
+    "prompt_eval_count": 387,
+    "prompt_eval_cached_count": 315,
+    "prompt_eval_duration": 54787000,
+    "eval_count": 139,
+    "eval_duration": 1199273000
+  },
+  "wall_seconds": 1.2615193339988764,
+  "generated_at_utc": "2026-12-06T10:45:11.981818+00:00"
+}

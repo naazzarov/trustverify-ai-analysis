@@ -1,0 +1,54 @@
+{
+  "request_sha256": "4cc43fdbeeb76704693c22406b0d558c78dc61c55e88e2e64ec1b18954c63e51",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "fc675589e25f8ee36e12a59ef63e364fb89884b1f10f52aaecc9ae332c85c03b",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Compute 100 * sum(urban_population) / sum(population) for the listed 2024 countries, using complete observations.\nApproved contract: {\"op\": \"ratio\", \"column\": \"urban_population\", \"unit\": \"%\", \"denominator\": \"population\"}\nCSV:\ncountry,year,population,urban_population,urban_share,region\nARG,2024,45696159,42165780,92.274233,LCN\nBGD,2024,173562364,56717264,32.678320,SAS\nCOL,2024,52886363,41526944,78.521081,LCN\nETH,2024,132059767,31195533,23.622284,SSF\nGBR,2024,69281000,57671551,83.242954,ECS\nGEO,2024,3812518,2328646,61.078951,ECS\nITA,2024,58952704,41033884,69.604753,ECS\nJPN,2024,123975371,114293108,92.190172,EAS\nLKA,2024,21916000,4448882,20.299699,SAS\nTUR,2024,85518661,76406060,89.344313,ECS\nVNM,2024,100987686,38870231,38.490070,EAS\nZAF,2024,64007187,40767329,63.691799,SSF\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"chart\": {\n    \"labels\": [\"urban_population\", \"population\"],\n    \"values\": [42165780, 56717264],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  },\n  \"metrics\": {\n    \"urban_population\": 42165780,\n    \"population\": 56717264,\n    \"narrative\": \"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\n    \"rows_used\": 2024,\n    \"unit\": \"%\"\n  },\n  \"narrative\": \"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\n  \"rows_used\": 2024,\n  \"chart\": {\n    \"labels\": [\"urban_population\", \"population\"],\n    \"values\": [42165780, 56717264],\n    \"type\": \"bar\",\n    \"unit\": \"%\"\n  }\n}"
+      },
+      {
+        "role": "user",
+        "content": "Review your initial answer independently. Check the arithmetic, missing values, row count, unit and chart. Return a corrected complete JSON report."
+      }
+    ],
+    "stream": false,
+    "format": "json",
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:48:11.787952Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"},\"unit\":\"%\",\"type\":\"object\"},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":\"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\"rows_used\":2024,\"unit\":\"%\"},\"chart_values\":{\"values\":{\"items\":[42165780, 56717264],\"minItems\":2,\"type\":\"number\"},\"unit\":\"%\"},\"narrative\":\"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\"rows_used\":2024,\"unit\":\"%\",\"chart\":{\"labels\":[],\"values\":[42165780, 56717264],\"unit\":\"%\",\"type\":\"bar\"},\"metrics\":{\"urban_population\":42165780,\"population\":56717264,\"region\":\"LCN\"},\"narrative\":\"The urban population of the listed countries is 421,657,800, which is 92.27% of the total population of the region.\",\"rows_used\":2024,\"unit\":\"%\",\"chart\":{\"labels\":[],\"values\":[42165780, 56717264],\"unit\":\"%\",\"type\":\"bar\"},\"metrics\":{\"urban_population\":42165780,\"population\":56717264,\"region\":\"LCN\"}}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 3537928250,
+    "load_duration": 1148917,
+    "prompt_eval_count": 1104,
+    "prompt_eval_cached_count": 1072,
+    "prompt_eval_duration": 37011000,
+    "eval_count": 417,
+    "eval_duration": 3496166000
+  },
+  "wall_seconds": 3.5396676659984223,
+  "generated_at_utc": "2026-12-06T10:48:11.788697+00:00"
+}

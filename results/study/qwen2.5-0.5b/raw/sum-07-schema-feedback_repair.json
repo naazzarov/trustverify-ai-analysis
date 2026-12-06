@@ -1,0 +1,108 @@
+{
+  "request_sha256": "45cc09d48bb034c403ae356c0c370e0454dffcb8012d16dc3230872ec87d3b5a",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "b9cc4a6d08f0e025807add63d2d4c5c09e4e2aaaf1ca352ff6234c6d5734048a",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Sum nonmissing x values.\nApproved contract: {\"op\": \"sum\", \"column\": \"x\", \"unit\": \"points\"}\nCSV:\nx,n,g\n6,1,A\n9,4,B\n8,6,C\n,4,A\n13,,B\n3,1,C\n25,6,A\n11,5,B\n,2,C\n18,7,A\n17,3,B\n6,5,C\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"metrics\": {\n    \"x\": 18.0,\n    \"y\": 17.0,\n    \"z\": 6.0,\n    \"w\": 5.0,\n    \"v\": 4.0,\n    \"u\": 3.0\n  },\n  \"unit\": \"points\",\n  \"rows_used\": 14,\n  \"chart\": {\n    \"labels\": [\"x\", \"y\", \"z\", \"w\", \"v\", \"u\"],\n    \"values\": [18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0, 4.0, 3.0, 5.0, 18.0, 17.0, 6.0,"
+      },
+      {
+        "role": "user",
+        "content": "Use the executable checker findings below to repair your initial answer. Return a corrected complete JSON report. Checker findings: {\"status\": \"fail\", \"profile\": \"full\", \"findings\": [{\"code\": \"SCHEMA\", \"field\": \"$\", \"message\": \"Report must be a JSON object\", \"expected\": null, \"actual\": null}], \"scope\": \"structured fields only\"}"
+      }
+    ],
+    "stream": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metrics",
+        "unit",
+        "rows_used",
+        "chart",
+        "narrative"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rows_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "labels",
+            "values"
+          ],
+          "properties": {
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:52:25.28788Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"metrics\": {\n    \"x\": 18.0,\n    \"y\": 17.0,\n    \"z\": 6.0,\n    \"w\": 5.0,\n    \"v\": 4.0,\n    \"u\": 3.0\n  },\n  \"unit\": \"points\",\n  \"rows_used\": 14,\n  \"chart\": {\n    \"labels\": [\"x\", \"y\", \"z\", \"w\", \"v\", \"u\"],\n    \"values\": [18.0, 17.0, 6.0, 4.0, 3.0, 5.0]\n  },\n  \"narrative\": \"Sum nonmissing x values.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 1356771541,
+    "load_duration": 1447291,
+    "prompt_eval_count": 966,
+    "prompt_eval_cached_count": 876,
+    "prompt_eval_duration": 60907000,
+    "eval_count": 160,
+    "eval_duration": 1290192000
+  },
+  "wall_seconds": 1.3582842920004623,
+  "generated_at_utc": "2026-12-06T10:52:25.288509+00:00"
+}

@@ -1,0 +1,108 @@
+{
+  "request_sha256": "ec89e962ab0066b9aeb43c31cda8bc8120875d5a5de40a834b11077788eb65dc",
+  "context_sha256": "1cdd7176252c39b60fc5efd3fc21d685bacdb9100a811d673424829897aa6c0f",
+  "response_sha256": "7cee3c78a90df9be5f3e373710032aea194a1ec038e3f2f8f4899e6b519f56d5",
+  "request": {
+    "model": "qwen2.5:0.5b",
+    "messages": [
+      {
+        "role": "system",
+        "content": "You are a careful data analyst. Follow the approved contract exactly.\nReturn ONLY one JSON object matching the schema below.\nUse metric key \"value\" for a single answer, or group labels for grouped answers.\nunit must equal the exact contract unit. rows_used counts complete observations.\nChart labels must be metric keys; chart values must match those metric values.\nNarrative must be one short descriptive sentence. Do not claim causation.\nBlank CSV cells are missing, not zero. Do not round intermediate calculations.\nOutput fractional numeric results to at least six decimal places.\nRequired JSON schema (structure only; it contains no reference answer):\n{\"additionalProperties\":false,\"properties\":{\"chart\":{\"additionalProperties\":false,\"properties\":{\"labels\":{\"items\":{\"type\":\"string\"},\"minItems\":1,\"type\":\"array\"},\"values\":{\"items\":{\"type\":\"number\"},\"minItems\":1,\"type\":\"array\"}},\"required\":[\"labels\",\"values\"],\"type\":\"object\"},\"metrics\":{\"additionalProperties\":{\"type\":\"number\"},\"minProperties\":1,\"type\":\"object\"},\"narrative\":{\"maxLength\":160,\"type\":\"string\"},\"rows_used\":{\"minimum\":0,\"type\":\"integer\"},\"unit\":{\"type\":\"string\"}},\"required\":[\"metrics\",\"unit\",\"rows_used\",\"chart\",\"narrative\"],\"type\":\"object\"}"
+      },
+      {
+        "role": "user",
+        "content": "Question: Compute population percentage change for JPN from the first to last nonmissing year in this 2013-2024 series. Preserve CSV order.\nApproved contract: {\"op\": \"pct_change\", \"column\": \"population\", \"unit\": \"%\"}\nCSV:\ncountry,year,population,urban_population,urban_share,region\nJPN,2013,127445000,116168233,91.151660,EAS\nJPN,2014,127276000,116145580,91.254895,EAS\nJPN,2015,127141000,116147454,91.353264,EAS\nJPN,2016,127076000,116216245,91.454126,EAS\nJPN,2017,126972000,116242665,91.549842,EAS\nJPN,2018,126811000,116206724,91.637732,EAS\nJPN,2019,126633000,116143255,91.716421,EAS\nJPN,2020,126261000,115883599,91.780993,EAS\nJPN,2021,125681593,115468839,91.874105,EAS\nJPN,2022,125124989,115087029,91.977654,EAS\nJPN,2023,124516650,114658281,92.082690,EAS\nJPN,2024,123975371,114293108,92.190172,EAS\n"
+      },
+      {
+        "role": "assistant",
+        "content": "{\n  \"metrics\": {\n    \"additionalProperties\": 0,\n    \"items\": 1,\n    \"type\": 1\n  },\n  \"unit\": \"percent\",\n  \"rows_used\": 10,\n  \"chart\": {\n    \"labels\": [\n      \"2013\",\n      \"2014\",\n      \"2015\",\n      \"2016\",\n      \"2017\",\n      \"2018\",\n      \"2019\",\n      \"2020\",\n      \"2021\",\n      \"2022\",\n      \"2023\",\n      \"2024\"\n    ],\n    \"values\": [\n      116168233,\n      116145580,\n      116147454,\n      116216245,\n      116242665,\n      116206724,\n      116143255,\n      115883599,\n      115468839,\n      115087029,\n      114658281,\n      114293108\n    ]\n  },\n  \"narrative\": \"The population percentage change for Japan from the first to the last nonmissing year in this 2013-2024 series is 116.1%.\"\n}"
+      },
+      {
+        "role": "user",
+        "content": "Review your initial answer independently. Check the arithmetic, missing values, row count, unit and chart. Return a corrected complete JSON report."
+      }
+    ],
+    "stream": false,
+    "format": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "metrics",
+        "unit",
+        "rows_used",
+        "chart",
+        "narrative"
+      ],
+      "properties": {
+        "metrics": {
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": {
+            "type": "number"
+          }
+        },
+        "unit": {
+          "type": "string"
+        },
+        "rows_used": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "chart": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "labels",
+            "values"
+          ],
+          "properties": {
+            "labels": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "string"
+              }
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "narrative": {
+          "type": "string",
+          "maxLength": 160
+        }
+      }
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 31415,
+      "num_ctx": 4096,
+      "num_predict": 512
+    },
+    "keep_alive": "30m"
+  },
+  "response": {
+    "model": "qwen2.5:0.5b",
+    "created_at": "2026-12-06T10:46:45.99701Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\"metrics\": {\"additionalProperties\": 0, \"items\": 1, \"type\": 1}, \"unit\": \"percent\", \"rows_used\": 10, \"chart\": {\"labels\": [\"2013\", \"2014\", \"2015\", \"2016\", \"2017\", \"2018\", \"2019\", \"2020\", \"2021\", \"2022\", \"2023\", \"2024\"], \"values\": [116168233, 116145580, 116147454, 116216245, 116242665, 116206724, 116143255, 115883599, 115468839, 115087029, 114658281, 114293108]}, \"narrative\": \"The population percentage change for Japan from the first to the last nonmissing year in this 2013-2024 series is 116.1%.\"}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 2387756500,
+    "load_duration": 1313875,
+    "prompt_eval_count": 1199,
+    "prompt_eval_cached_count": 1167,
+    "prompt_eval_duration": 24597000,
+    "eval_count": 294,
+    "eval_duration": 2357436000
+  },
+  "wall_seconds": 2.3896101669997734,
+  "generated_at_utc": "2026-12-06T10:46:45.997914+00:00"
+}

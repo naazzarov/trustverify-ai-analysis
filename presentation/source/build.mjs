@@ -5,13 +5,14 @@ import {execFileSync} from 'node:child_process';
 import {Presentation, PresentationFile} from '@oai/artifact-tool';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const dir = path.resolve(root, '.build/december/slides');
+const dir = path.resolve(root, '.build/final-review/slides');
 const finalPath = path.resolve(process.env.SLIDE_OUTPUT || path.join(dir, 'release', 'TrustVerify-December-Defense.pptx'));
 const P = Presentation.create({slideSize:{width:1280, height:720}});
 const fromRepo = name => path.join(root, name);
 const readJson = async name => JSON.parse(await fs.readFile(fromRepo(name), 'utf8'));
 const evidence = await readJson('presentation/evidence.json');
 const study = await readJson('presentation/study_evidence.json');
+const followup = await readJson('presentation/followup_evidence.json');
 const initial = await readJson('paper/case_initial.json');
 const feedback = await readJson('paper/case_feedback_repair.json');
 
@@ -222,15 +223,16 @@ rule(s,X,435);
 text(s,'Independent evaluation',X,474,512,55,36,{bold:true});
 text(s,'Separate SQLite queries generate the study’s reference answers.',X,546,W,56,28,{color:C.muted});
 
-s = slide('Three sources of evidence',{footer:'The controlled benchmark uses designed faults. The two model studies preserve actual responses.'});
+s = slide('Separate checks for detection and repair',{footer:'Designed faults and actual model responses have separate denominators.'});
 table(s,[
-  ['Study','Tasks and comparisons','Evidence retained'],
-  ['Controlled benchmark','48 held-out synthetic tasks','48 clean + 336 faulty reports'],
-  ['Initial model pilot','Qwen2.5 0.5B and 1.5B','144 calls across both models'],
-  ['Paired extension','24 new tasks at Qwen2.5 1.5B','144 calls across both formats'],
-],X,208,W,276,[295,444,397],{size:25});
-text(s,'288',X,518,236,110,77,{bold:true,color:C.blue});
-text(s,'recorded model calls across the pilot and extension',321,553,870,65,29,{color:C.paper});
+  ['Study','What varies','Evidence retained'],
+  ['Single-fault benchmark','One error per faulty report','48 clean + 336 faulty reports'],
+  ['Compound challenge','Two or four faulty fields','24 clean + 48 faulty reports'],
+  ['Original model pilot','Initial, review and feedback','144 calls'],
+  ['Two matched model runs','Same 24 tasks and two formats','288 planned slots'],
+],X,182,W,314,[323,420,393],{size:24});
+text(s,String(followup.total_model_calls),X,522,230,103,72,{bold:true,color:C.blue});
+text(s,'completed responses across the pilot and both runs',308,554,900,60,29,{color:C.paper});
 
 s = slide('Detection across three checking layers',{bg:C.deepNavy,footer:'The 336 faults include 48 unsupported causal claims. All counts come from controlled injections.'});
 text(s,'Injected faults detected',X,192,710,40,24,{bold:true});
@@ -253,15 +255,18 @@ table(s,[
 ],X,218,W,290,[213,107,92,92,145,155,96,236],{heat:true,size:21});
 text(s,'Causal claims sit outside all three checks',X,554,W,60,37,{bold:true,color:C.amber});
 
-s = slide('Original pilot results',{bg:C.blueNavy,footer:'Complete correctness requires simultaneous agreement on metrics, unit, row count and chart data.'});
-text(s,'Complete reports (out of 24)',X,181,W,44,24,{bold:true});
+s = slide('Only full checking locates every planted error',{bg:C.blueNavy,size:43,footer:'Separate challenge: 24 reused tasks, two compound faults per task and 24 clean controls.'});
+const scenarios=['consistent_wrong_value','four_field_fault'];
+const compoundTotal=(profile,key)=>scenarios.reduce((n,scenario)=>n+followup.compound[profile][scenario][key],0);
+const compoundN=compoundTotal('full','n');
 table(s,[
- ['Model','Initial','Self-review','Executable feedback'],
- ['Qwen2.5 0.5B','0/24','0/24','0/24'],
- ['Qwen2.5 1.5B','0/24','0/24','0/24'],
-],X,241,W,213,[310,225,240,361],{size:27});
-text(s,'19/24',X,507,340,100,73,{bold:true,color:C.blue});
-text(s,'numeric mappings agree after feedback at 1.5B',435,539,773,60,29,{bold:true});
+ ['Checker','Faulty reports rejected','All faulty paths identified'],
+ ...[['Numbers only','numeric'],['Schema + numbers','schema_numeric'],['Full verification','full']].map(([label,profile])=>[
+   label,`${compoundTotal(profile,'failed')}/${compoundN}`,`${compoundTotal(profile,'exact_localization')}/${compoundN}`
+ ]),
+],X,191,W,305,[336,371,429],{size:28});
+text(s,'A chart and metric can agree on the same wrong value.',X,539,W,44,29,{bold:true,color:C.blue});
+text(s,'Recomputing from the CSV exposes both errors.',X,587,W,40,23,{color:C.muted});
 
 s = slide('Paired study design',{bg:C.deepNavy,footer:'Identical prompts and data in both formats. Seed 31415, maximum 512 generated tokens per call.'});
 text(s,'24 shared tasks',X,183,660,70,47,{bold:true});
@@ -278,14 +283,14 @@ for (const [i,mode] of ['JSON mode','Schema mode'].entries()) {
 }
 text(s,'Both follow-ups independently start from the same initial report.',X,595,W,44,24,{color:C.muted});
 
-s = slide('World Bank observations',{bg:C.blueNavy,footer:'World Development Indicators, CC BY 4.0. The cohorts are curated subsets used for controlled comparison.'});
-metric(s,'2024','Population and urban-share cross-sections',X,196,535,{size:83});
-metric(s,'2013–2024','Population series for Uzbekistan and Japan',668,196,540,{color:C.periwinkle,size:83});
+s = slide('Feedback repairs vary by checkpoint',{bg:C.blueNavy,footer:'One model family, one seed and a fixed task set. These counts describe the two completed runs.'});
+text(s,'Correct metric labels and values after feedback',X,181,W,45,28,{bold:true});
 table(s,[
-  ['Cohort A','CHN  IDN  IND  PAK  UZB  KAZ','DEU  FRA  NGA  KEN  BRA  MEX'],
-  ['Cohort B','JPN  VNM  BGD  LKA  TUR  GEO','GBR  ITA  ZAF  ETH  ARG  COL'],
-],X,421,W,126,[159,474,503],{header:false,size:23});
-text(s,'Regional totals cover the selected countries in each cohort.',X,580,W,46,26,{color:C.muted});
+  ['Qwen2.5 checkpoint','JSON mode','Schema mode'],
+  ...['0.5B','1.5B'].map(label=>[label,...followup.feedback_numeric[label].map(value=>`${value}/${followup.task_count}`)]),
+],X,252,W,214,[480,328,328],{size:31});
+text(s,'Each checkpoint receives the same data, prompts and call budget.',X,525,W,47,27,{bold:true,color:C.blue});
+text(s,`0.5B: ${followup.small_returned}/144 responses. Unavailable slots are reported separately.`,X,579,W,38,23,{color:C.muted});
 
 s = slide('More reports passed the schema',{bg:C.deepNavy,footer:'Qwen2.5 1.5B extension. Three initial reports gained schema compliance in the paired comparison (p = 0.25).'});
 text(s,'Schema-valid initial reports (out of 24)',X,182,720,42,25,{bold:true});
@@ -372,9 +377,9 @@ text(s,'UNCHECKED',773,548,435,59,37,{bold:true,color:C.amber});
 
 s = slide('What the experiments establish',{bg:C.deepNavy,footer:repoUrl.replace('https://',''),href:repoUrl});
 for (const [i,[n,description,color]] of [
-  ['288/288','Supported structured faults detected',C.blue],
-  ['19/24','Correct numerical mappings after JSON-mode feedback',C.paper],
-  ['0/24','Complete reports in each extension condition',C.amber],
+  ['288/288','Supported single faults detected',C.blue],
+  [`${compoundTotal('full','exact_localization')}/${compoundN}`,'Compound reports with every planted path identified',C.paper],
+  ['19 vs 0','Correct metrics vs complete reports out of 24\nQwen2.5 1.5B, JSON mode with feedback',C.amber],
 ].entries()) {
   const y=182+i*126;
   text(s,n,X,y,378,104,67,{bold:true,color});
@@ -393,24 +398,25 @@ table(s,[
 ],X,202,W,357,[386,110,640],{size:23});
 text(s,'TrustVerify adds a working verifier and replayable evidence.',X,596,W,45,29,{bold:true,color:C.blue});
 
-s = slide('Paired comparisons and study scope',{footer:'Exact two-sided McNemar comparisons. Correlated tasks and endpoints limit inference.'});
+s = slide('Paired tests for the 1.5B run',{footer:'Exact two-sided McNemar comparisons. Correlated tasks and endpoints limit inference.'});
 table(s,[
   ['Comparison','Improved','Regressed','Exact p'],
   ['Schema validity: schema vs JSON initially','3','0','0.25'],
   ['Metrics: JSON feedback vs review','19','0','0.00000381'],
   ['Metrics: schema feedback vs review','18','0','0.00000763'],
 ],X,201,W,285,[565,165,165,241],{size:25});
-text(s,'The completed extension tests Qwen2.5 1.5B only.',X,533,W,47,33,{bold:true,color:C.amber});
-text(s,'The planned 3B model download failed before testing.',X,591,W,38,24,{color:C.muted});
+text(s,'The comparison does not establish a general scaling effect.',X,533,W,47,28,{bold:true,color:C.amber});
+text(s,'The December follow-up tests 0.5B. No 3B results were collected.',X,591,W,38,24,{color:C.muted});
 
 s = slide('Reproducing the results',{bg:C.blueNavy,footer:'Run from the repository root. The local demo opens at http://127.0.0.1:8765/#theme=dark.'});
 editor(s,'Terminal',[
  'python3 -m unittest discover -s tests -v',
  'python3 scripts/check_results.py',
  'python3 scripts/check_study.py',
+ 'python3 scripts/check_compound.py',
  'python3 -m trustverify.server',
-],X,203,W,{size:30,step:52,focus:[2],language:'shell'});
-text(s,'The study check recalculates scores from the archived requests and responses.',X,538,W,63,29,{color:C.muted});
+],X,192,W,{size:28,step:50,focus:[2,3],language:'shell'});
+text(s,'The study and compound checks rebuild scores from archived evidence.',X,551,W,63,26,{color:C.muted});
 
 s = slide('Supported operations',{footer:'The analysis contract specifies the relevant columns and output unit. Missing required values are excluded.'});
 table(s,[
@@ -423,17 +429,36 @@ table(s,[
   ['Percentage change','100 × (last x − first x) ÷ first x'],
 ],X,194,W,410,[400,736],{size:25});
 
+s = slide('Original pilot results',{bg:C.blueNavy,footer:'Pilot: a different synthetic task subset and JSON mode only. Both checkpoints had 24 tasks each.'});
+text(s,'Complete reports (out of 24)',X,181,W,44,24,{bold:true});
+table(s,[
+ ['Model','Initial','Self-review','Executable feedback'],
+ ['Qwen2.5 0.5B','0/24','0/24','0/24'],
+ ['Qwen2.5 1.5B','0/24','0/24','0/24'],
+],X,241,W,213,[310,225,240,361],{size:27});
+text(s,'19/24',X,507,340,100,73,{bold:true,color:C.blue});
+text(s,'numeric mappings agree after feedback at 1.5B',435,539,773,60,29,{bold:true});
+
+s = slide('World Bank observations',{bg:C.blueNavy,footer:'World Development Indicators, CC BY 4.0. The cohorts are curated subsets used for controlled comparison.'});
+metric(s,'2024','Population and urban-share cross-sections',X,196,535,{size:83});
+metric(s,'2013–2024','Population series for Uzbekistan and Japan',668,196,540,{color:C.periwinkle,size:83});
+table(s,[
+  ['Cohort A','CHN  IDN  IND  PAK  UZB  KAZ','DEU  FRA  NGA  KEN  BRA  MEX'],
+  ['Cohort B','JPN  VNM  BGD  LKA  TUR  GEO','GBR  ITA  ZAF  ETH  ARG  COL'],
+],X,421,W,126,[159,474,503],{header:false,size:23});
+text(s,'Regional totals cover the selected countries in each cohort.',X,580,W,46,26,{color:C.muted});
+
 const notes = [
   `TrustVerify. Executable Verification of AI-Generated Data Analysis. BAHODIR KODIRJON UGLI NAZAROV, Software Engineering, Sichuan University. New Software Technology, Dr. Hu Dasha. ${date}. University wordmark: the supplied monochrome SCU_TITLE_BW.png with a red slide color treatment. Background: conceptual verification artwork, not an experimental image.`,
   "Controlled ratio-02 example, demo/examples.json. 100 × 137 / 52 = 263.46153846153845%; nine complete observations. The deliberately injected metric adds 3.25 percentage points. This is not a natural model output.",
   "The contract is human approved. It fixes operation, columns, unit and missing-value semantics. The ratio is a ratio of sums, not an average of row ratios. The checker cannot infer whether this is the right research question. Source: trustverify/core.py, data/tasks.jsonl.",
   "Production: trustverify/core.py uses Decimal with a 40-digit context and never reads evaluator gold files. Evaluation: trustverify/benchmark.py uses independently implemented SQLite queries. No model-generated code executes. Both follow the approved contract, so a shared specification error remains possible.",
-  "Sources: results/fault_injection.json, results/live_pilot.json, results/qwen-1.5b/live_pilot.json, results/study/qwen2.5-1.5b/study.json. The original pilot has 144 calls; the extension adds 144. The planned 3B download failed and produced no scored run; it must not be counted as 432 calls.",
+  `Keep synthetic challenge and model outputs separate. Sources: results/fault_injection.json, results/compound_validation.json, both original live_pilot.json files and the paired archives. ${followup.total_model_calls} responses from ${followup.planned_model_slots} planned slots include the December 0.5B run, with provider aborts reported separately. No 3B run.`,
   "Source: results/fault_injection.json. Numeric-only detects 96, schema+numeric 144, full 288. All 288 supported structured mutations are detected. Causal prose is outside scope. Every profile has zero false alarms on 48 clean reports. Counts describe designed coverage, not natural LLM error prevalence.",
   "Source: results/fault_injection.json. Forty-eight cases per cell. Full structured checking adds unit, row-count and chart validation; no profile checks the meaning of a narrative.",
-  "Sources: both original live_pilot.json files and results/secondary_diagnostics.json. Every generated condition scores 0/24 on full structured correctness. Qwen2.5 1.5B feedback nevertheless repairs 19/24 numerical mappings. The numerical endpoint is exploratory. The capacity check followed inspection of the 0.5B pilot.",
-  "Frozen protocol: docs/protocol_v2.md; realized scope: docs/extension_execution_note.md. Twenty-four new tasks: twelve previously uncalled synthetic variants and twelve public tasks. Identical system prompt and schema text; only API format differs. Each second call starts from the same initial response. Counterbalanced order. Actual 1.5B run: 144 calls. Planned 3B run was not realized.",
-  "Source: World Bank WDI, population SP.POP.TOTL and urban population SP.URB.TOTL. Official bulk exports updated 11 November 2026; accessed 20 November 2026. Original ZIPs, JSON metadata, transformations and hashes are retained under data/public/source. CC BY 4.0, attribution World Bank. National urban definitions differ. Country subsets are curated and not representative global samples.",
+  "Show the difference between a rejection and identifying each wrong field. Every compound report has a metric error, so all profiles reject it. Numeric and schema-plus-numeric each miss at least one other planted path. Exact localization compares the returned path set with the planted path set. Sources: docs/followup_protocol.md and results/compound_validation.json.",
+  "Sources: docs/protocol_v2.md and docs/followup_protocol.md. Twelve previously uncalled synthetic variants and twelve public tasks. Identical system prompt and schema text; only API format differs within a checkpoint. Each second call starts from the same initial response. Counterbalanced order, 144 planned slots per checkpoint.",
+  "Compare only these two checkpoints on the matched tasks. Correct counts use 24 planned tasks per condition. Provider aborts are reported separately, without assigning missing responses content scores. Feedback includes independently recomputed values. Sources: results/study/qwen2.5-0.5b/availability.json and results/study/qwen2.5-1.5b/study.json.",
   "Source: results/study/qwen2.5-1.5b/study.json, groups json/initial/all and schema/initial/all. Initial schema validity 20/24 versus 23/24. Complete correctness 0/24 in both. Paired schema-validity contrast: 3 improve, 0 regress, exact two-sided McNemar p=0.25. One schema-mode initial response truncates and remains scored. A zero complete score is a floor effect, not proof of equivalence.",
   "Source: results/study/qwen2.5-1.5b/study.json. Numerical mapping requires matching metric keys and values within abs/relative tolerance 1e-6. JSON: initial 0, self-review 0, feedback 19. Schema: 0,0,18. This secondary endpoint excludes units, row counts and chart consistency. Expected values are supplied by the executable feedback, so this is not unaided model reasoning.",
   "Source: results/study/qwen2.5-1.5b/study.json. Each field count is independent, denominator 24. Complete correctness requires schema compliance and simultaneous metric, unit, rows and chart agreement. Narrative meaning is excluded. JSON feedback chart 1/24; schema feedback chart 1/24; all complete-report outcomes 0.",
@@ -441,11 +466,13 @@ const notes = [
   "Actual retained response pair: mean-06, schema mode, Qwen2.5 1.5B. Raw logs under results/study/qwen2.5-1.5b/raw/mean-06-schema-{initial,feedback_repair}.json. Initial metric 5.6; after feedback 14.3. The chart keeps label x and the twelve original observations, rather than one value metric. Excerpts omit the unit, row count and narrative; ellipsis abbreviates the observed array.",
   "Implementation: trustverify/audit.py. Shipped example: demo/receipt-example/. CSV x=10,20, missing; weights 1,3,5. Complete-case weighted mean is (10×1+20×3)/(1+3)=17.5. Candidate reports 18. Receipt verdict fails and replay reproduces that failure. It records hashes, contract, report, engine and findings. Hashes are not signatures or proof of authorship.",
   "Controlled causal_claim mutation, demo/examples.json. Correct fields are preserved. Narrative says These observational data prove that group membership causes the outcome. The structured checker passes because it does not evaluate narrative meaning. A wrong but approved analysis contract can also pass. Source: tests/test_verifier.py.",
-  "Measured conclusions: controlled full verification detects 288/288 supported structured faults, with 0/48 clean false alarms. Extension initial schema compliance is 23/24 in schema mode, full correctness 0/24. JSON-mode feedback repairs 19/24 numeric mappings. Deterministic computation matches the independent oracle on all 60 synthetic and 12 public tasks. These findings are bounded by fixed operations, small local models, one seed and adaptive study design.",
+  "Measured conclusions: controlled full verification detects 288/288 supported single faults and identifies all planted paths in 48/48 compound faulty reports. In 1.5B JSON mode, feedback repairs 19/24 numeric mappings with 0/24 complete structured reports. Deterministic computation matches the independent oracle on all 60 synthetic and 12 public tasks. These findings are bounded by fixed operations, small local models and one seed.",
   "Primary references verified 20 November 2026: Gou et al., CRITIC, ICLR 2024, https://arxiv.org/abs/2305.11738v4; Huang et al., ICLR 2024, https://arxiv.org/abs/2310.01798v2; Geng et al., JSONSchemaBench, 2025v3, https://arxiv.org/abs/2501.10868v3; Jing et al., DSBench, 2025v3, https://arxiv.org/abs/2409.07703v3; Chen et al., ScienceAgentBench, 2025v3, https://arxiv.org/abs/2410.05080v3; Shi et al., TrustDABench, 2026, https://arxiv.org/abs/2608.24145v1; Zhang et al., CausalVerify, 2026v2, https://arxiv.org/abs/2609.07944v2. This project does not reproduce their benchmark scores.",
   "Source: extension study paired_comparisons and docs/extension_execution_note.md. Initial schema-validity change: 3 improve, 0 regress, p=.25. JSON numeric feedback vs review:19 improve,0 regress,p=.000003814697265625. Schema numeric:18 improve,0 regress,p=.00000762939453125. Tests are exact two-sided McNemar; descriptive secondary comparisons, no multiplicity correction and dependent templates. Planned 3B model could not be fully downloaded/verified; no 3B results are claimed.",
-  "All commands run from repository root. Core package, tests, local demo and receipt replay have no third-party runtime dependencies. Optional Matplotlib regenerates figures. python3 scripts/check_study.py verifies all 144 extension requests/responses and recomputes scores offline. python3 scripts/check_results.py checks original pilot evidence. The local service binds 127.0.0.1:8765. No model weights or lecturer-owned slides are redistributed.",
-  "Source: trustverify/core.py and public data task specifications. All operations exclude rows missing required numeric observations. Grouped sums additionally exclude missing groups. Weights must be nonnegative with a positive sum; ratio aggregate denominator must be nonzero. Percentage change follows CSV order. Numeric comparisons use absolute/relative tolerance1e-6, so population counts are not integer-exact. Narrative and analysis intent are not verified."
+  "Run from the repository root. The core and evidence checks use Python standard libraries. The study check covers the 1.5B run; python3 scripts/check_replication.py checks the 0.5B run and availability. The compound check rebuilds all 72 candidates and reruns every profile verdict. The local demo binds 127.0.0.1:8765.",
+  "Source: trustverify/core.py and public data task specifications. All operations exclude rows missing required numeric observations. Grouped sums additionally exclude missing groups. Weights must be nonnegative with a positive sum; ratio aggregate denominator must be nonzero. Percentage change follows CSV order. Numeric comparisons use absolute/relative tolerance 1e-6, so population counts are not integer-exact. Narrative and analysis intent are not verified.",
+  "Sources: results/live_pilot.json, results/qwen-1.5b/live_pilot.json and results/secondary_diagnostics.json. Pilot tasks are variants 02–05 and use JSON mode only. All model conditions score 0/24 on complete correctness. Qwen2.5 1.5B feedback repairs 19/24 numerical mappings in the pilot.",
+  "Source: World Bank WDI indicators SP.POP.TOTL and SP.URB.TOTL. Bulk exports updated 11 November 2026 and accessed 20 November 2026. Original files, transformations and hashes are in data/public/source. CC BY 4.0. The country cohorts are curated for coverage rather than sampled to represent world regions."
 ];
 for (const [index,page] of P.slides.items.entries()) page.speakerNotes.text=notes[index];
 
@@ -468,7 +495,7 @@ execFileSync('python3',[
 const skill=process.env.PRESENTATION_SKILL;
 if (skill) {
   const {finalizePresentation}=await import(path.join(skill,'container_tools/artifact_tool_utils.mjs'));
-  const tables=[5,7,8,10,13,19,20,22];
+  const tables=[5,7,8,10,13,19,20,22,23,24];
   await finalizePresentation({
     workspaceDir:root,candidatePath:candidate,finalPath,
     pythonExecutable:process.env.PYTHON || 'python3',
@@ -476,7 +503,7 @@ if (skill) {
     layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
     layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',
       ...tables.flatMap(n=>['--require-native-table-slide',String(n)])],
-    explicitTotalSlideCount:22,requiredNativeChartOwnerSlides:[6,11,12,14],requiredNativeTableOwnerSlides:tables,
+    explicitTotalSlideCount:24,requiredNativeChartOwnerSlides:[6,11,12,14],requiredNativeTableOwnerSlides:tables,
     requiredEmbeddedWorkbookChartOwnerSlides:[6,11,12,14],verifyArtifactToolImport:true,
     fontPolicy:{basis:'user_request',families:[font,mono],
       requestQuote:'can you make the code part kinda colorful like in vscode'},

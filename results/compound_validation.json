@@ -1,0 +1,6551 @@
+{
+  "experiment": "compound_structured_faults",
+  "protocol_sha256": "1520cf5ea2cf011cbfa454f56c8982a4df26468e20c414e175878e9b55ee3956",
+  "gold_sha256": {
+    "data/gold.json": "ea2c7198538edb3bc16a130f34c5a9877642beef9d14c95c61af717979e951ad",
+    "data/public/gold.json": "8f111c09767d2f683fcd39e40b1a378fe9f38b682c5b9a1ed01964fbf9350cc4"
+  },
+  "task_count": 24,
+  "candidate_count": 72,
+  "summary": {
+    "numeric": {
+      "clean": {
+        "n": 24,
+        "failed": 0,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "consistent_wrong_value": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      },
+      "four_field_fault": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      }
+    },
+    "schema_numeric": {
+      "clean": {
+        "n": 24,
+        "failed": 0,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "consistent_wrong_value": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      },
+      "four_field_fault": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 0
+      }
+    },
+    "full": {
+      "clean": {
+        "n": 24,
+        "failed": 0,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "consistent_wrong_value": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 24
+      },
+      "four_field_fault": {
+        "n": 24,
+        "failed": 24,
+        "abstained": 0,
+        "exact_localization": 24
+      }
+    }
+  },
+  "cases": [
+    {
+      "task_id": "public-group_sum-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "EAS": 1692462931.0,
+          "ECS": 209022676.0,
+          "LCN": 342859580.0,
+          "MEA": 251269164.0,
+          "SAS": 1450935791.0,
+          "SSF": 289112422.0
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "SSF",
+            "SAS",
+            "MEA",
+            "LCN",
+            "ECS",
+            "EAS"
+          ],
+          "values": [
+            289112422.0,
+            1450935791.0,
+            251269164.0,
+            342859580.0,
+            209022676.0,
+            1692462931.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-group_sum-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "EAS": 1709387560.31,
+          "ECS": 209022676.0,
+          "LCN": 342859580.0,
+          "MEA": 251269164.0,
+          "SAS": 1450935791.0,
+          "SSF": 289112422.0
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "EAS",
+            "ECS",
+            "LCN",
+            "MEA",
+            "SAS",
+            "SSF"
+          ],
+          "values": [
+            1709387560.31,
+            209022676.0,
+            342859580.0,
+            251269164.0,
+            1450935791.0,
+            289112422.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.EAS",
+        "metrics.EAS"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 1692462931.0,
+                "actual": 1709387560.31
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 1692462931.0,
+                "actual": 1709387560.31
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 1692462931.0,
+                "actual": 1709387560.31
+              },
+              {
+                "code": "CHART",
+                "field": "chart.EAS",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 1692462931.0,
+                "actual": 1709387560.31
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.EAS",
+            "metrics.EAS"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-group_sum-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "EAS": 1709387560.31,
+          "ECS": 209022676.0,
+          "LCN": 342859580.0,
+          "MEA": 251269164.0,
+          "SAS": 1450935791.0,
+          "SSF": 289112422.0
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "EAS",
+            "ECS",
+            "LCN",
+            "MEA",
+            "SAS",
+            "SSF"
+          ],
+          "values": [
+            1658613672.38,
+            209022676.0,
+            342859580.0,
+            251269164.0,
+            1450935791.0,
+            289112422.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.EAS",
+        "metrics.EAS",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 1692462931.0,
+                "actual": 1709387560.31
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 1692462931.0,
+                "actual": 1709387560.31
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 1692462931.0,
+                "actual": 1709387560.31
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "people",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.EAS",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 1692462931.0,
+                "actual": 1658613672.38
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.EAS",
+            "metrics.EAS",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-group_sum-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "EAS": 224963057.0,
+          "ECS": 217564883.0,
+          "LCN": 98582522.0,
+          "SAS": 195478364.0,
+          "SSF": 196066954.0
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "SSF",
+            "SAS",
+            "LCN",
+            "ECS",
+            "EAS"
+          ],
+          "values": [
+            196066954.0,
+            195478364.0,
+            98582522.0,
+            217564883.0,
+            224963057.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-group_sum-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "EAS": 227212687.57,
+          "ECS": 217564883.0,
+          "LCN": 98582522.0,
+          "SAS": 195478364.0,
+          "SSF": 196066954.0
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "EAS",
+            "ECS",
+            "LCN",
+            "SAS",
+            "SSF"
+          ],
+          "values": [
+            227212687.57,
+            217564883.0,
+            98582522.0,
+            195478364.0,
+            196066954.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.EAS",
+        "metrics.EAS"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 224963057.0,
+                "actual": 227212687.57
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 224963057.0,
+                "actual": 227212687.57
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 224963057.0,
+                "actual": 227212687.57
+              },
+              {
+                "code": "CHART",
+                "field": "chart.EAS",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 224963057.0,
+                "actual": 227212687.57
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.EAS",
+            "metrics.EAS"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-group_sum-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "EAS": 227212687.57,
+          "ECS": 217564883.0,
+          "LCN": 98582522.0,
+          "SAS": 195478364.0,
+          "SSF": 196066954.0
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "EAS",
+            "ECS",
+            "LCN",
+            "SAS",
+            "SSF"
+          ],
+          "values": [
+            220463795.86,
+            217564883.0,
+            98582522.0,
+            195478364.0,
+            196066954.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.EAS",
+        "metrics.EAS",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 224963057.0,
+                "actual": 227212687.57
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 224963057.0,
+                "actual": 227212687.57
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.EAS"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.EAS",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 224963057.0,
+                "actual": 227212687.57
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "people",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.EAS",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 224963057.0,
+                "actual": 220463795.86
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.EAS",
+            "metrics.EAS",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "group_sum-06",
+      "domain": "synthetic",
+      "source_sha256": "f97864350ccaab581a690b8264d47a8569c387f56eb9dc23c39777905b19f149",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "A": 33.0,
+          "B": 47.0,
+          "C": 27.0
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "C",
+            "B",
+            "A"
+          ],
+          "values": [
+            27.0,
+            47.0,
+            33.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "group_sum-06",
+      "domain": "synthetic",
+      "source_sha256": "f97864350ccaab581a690b8264d47a8569c387f56eb9dc23c39777905b19f149",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "A": 36.25,
+          "B": 47.0,
+          "C": 27.0
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "values": [
+            36.25,
+            47.0,
+            27.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.A",
+        "metrics.A"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 33.0,
+                "actual": 36.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 33.0,
+                "actual": 36.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 33.0,
+                "actual": 36.25
+              },
+              {
+                "code": "CHART",
+                "field": "chart.A",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 33.0,
+                "actual": 36.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.A",
+            "metrics.A"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "group_sum-06",
+      "domain": "synthetic",
+      "source_sha256": "f97864350ccaab581a690b8264d47a8569c387f56eb9dc23c39777905b19f149",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "A": 36.25,
+          "B": 47.0,
+          "C": 27.0
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "values": [
+            28.0,
+            47.0,
+            27.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.A",
+        "metrics.A",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 33.0,
+                "actual": 36.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 33.0,
+                "actual": 36.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 33.0,
+                "actual": 36.25
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.A",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 33.0,
+                "actual": 28.0
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.A",
+            "metrics.A",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "group_sum-07",
+      "domain": "synthetic",
+      "source_sha256": "dc5e49aebe29861f6275d50d5557b6a481f34e5ec6aa0c2adc7cdfcbcf579a3c",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "A": 56.0,
+          "B": 58.0,
+          "C": 46.0
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "C",
+            "B",
+            "A"
+          ],
+          "values": [
+            46.0,
+            58.0,
+            56.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "group_sum-07",
+      "domain": "synthetic",
+      "source_sha256": "dc5e49aebe29861f6275d50d5557b6a481f34e5ec6aa0c2adc7cdfcbcf579a3c",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "A": 59.25,
+          "B": 58.0,
+          "C": 46.0
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "values": [
+            59.25,
+            58.0,
+            46.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.A",
+        "metrics.A"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 56.0,
+                "actual": 59.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 56.0,
+                "actual": 59.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 56.0,
+                "actual": 59.25
+              },
+              {
+                "code": "CHART",
+                "field": "chart.A",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 56.0,
+                "actual": 59.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.A",
+            "metrics.A"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "group_sum-07",
+      "domain": "synthetic",
+      "source_sha256": "dc5e49aebe29861f6275d50d5557b6a481f34e5ec6aa0c2adc7cdfcbcf579a3c",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "A": 59.25,
+          "B": 58.0,
+          "C": 46.0
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "A",
+            "B",
+            "C"
+          ],
+          "values": [
+            51.0,
+            58.0,
+            46.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.A",
+        "metrics.A",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 56.0,
+                "actual": 59.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 56.0,
+                "actual": 59.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.A"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.A",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 56.0,
+                "actual": 59.25
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.A",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 56.0,
+                "actual": 51.0
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.A",
+            "metrics.A",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-mean-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 61.300783333333335
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            61.300783333333335
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-mean-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 64.55078333333333
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            64.55078333333333
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 61.300783333333335,
+                "actual": 64.55078333333333
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 61.300783333333335,
+                "actual": 64.55078333333333
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 61.300783333333335,
+                "actual": 64.55078333333333
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 61.300783333333335,
+                "actual": 64.55078333333333
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-mean-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 64.55078333333333
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            56.300783333333335
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 61.300783333333335,
+                "actual": 64.55078333333333
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 61.300783333333335,
+                "actual": 64.55078333333333
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 61.300783333333335,
+                "actual": 64.55078333333333
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 61.300783333333335,
+                "actual": 56.300783333333335
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-mean-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 62.08655241666667
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            62.08655241666667
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-mean-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 65.33655241666668
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            65.33655241666668
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 62.08655241666666,
+                "actual": 65.33655241666668
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 62.08655241666666,
+                "actual": 65.33655241666668
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 62.08655241666666,
+                "actual": 65.33655241666668
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 62.08655241666666,
+                "actual": 65.33655241666668
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-mean-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 65.33655241666668
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            57.08655241666667
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 62.08655241666666,
+                "actual": 65.33655241666668
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 62.08655241666666,
+                "actual": 65.33655241666668
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 62.08655241666666,
+                "actual": 65.33655241666668
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 62.08655241666666,
+                "actual": 57.08655241666667
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "mean-06",
+      "domain": "synthetic",
+      "source_sha256": "886e35bc8d268c0810c848af63087b2417b4357d5bd0948fe49f36cda599eb8b",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 14.3
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            14.3
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "mean-06",
+      "domain": "synthetic",
+      "source_sha256": "886e35bc8d268c0810c848af63087b2417b4357d5bd0948fe49f36cda599eb8b",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 17.55
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            17.55
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "mean-06",
+      "domain": "synthetic",
+      "source_sha256": "886e35bc8d268c0810c848af63087b2417b4357d5bd0948fe49f36cda599eb8b",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 17.55
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            9.3
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 14.3,
+                "actual": 9.3
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "mean-07",
+      "domain": "synthetic",
+      "source_sha256": "4d058c321a47d6e5ae5cca5c61ed26e52a494904516a2a677667d4abb0a3fd16",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 14.3
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            14.3
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "mean-07",
+      "domain": "synthetic",
+      "source_sha256": "4d058c321a47d6e5ae5cca5c61ed26e52a494904516a2a677667d4abb0a3fd16",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 17.55
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            17.55
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "mean-07",
+      "domain": "synthetic",
+      "source_sha256": "4d058c321a47d6e5ae5cca5c61ed26e52a494904516a2a677667d4abb0a3fd16",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 17.55
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            9.3
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 14.3,
+                "actual": 17.55
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 14.3,
+                "actual": 9.3
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-pct_change-00",
+      "domain": "public",
+      "source_sha256": "87bda8fbf0b88b328e86fb7e3da3f37d961f7eb3e1e097ce48cf648547741a74",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 22.331380314233602
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            22.331380314233602
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-pct_change-00",
+      "domain": "public",
+      "source_sha256": "87bda8fbf0b88b328e86fb7e3da3f37d961f7eb3e1e097ce48cf648547741a74",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 25.581380314233602
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            25.581380314233602
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 22.331380314233602,
+                "actual": 25.581380314233602
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 22.331380314233602,
+                "actual": 25.581380314233602
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 22.331380314233602,
+                "actual": 25.581380314233602
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 22.331380314233602,
+                "actual": 25.581380314233602
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-pct_change-00",
+      "domain": "public",
+      "source_sha256": "87bda8fbf0b88b328e86fb7e3da3f37d961f7eb3e1e097ce48cf648547741a74",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 25.581380314233602
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            17.331380314233602
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 22.331380314233602,
+                "actual": 25.581380314233602
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 22.331380314233602,
+                "actual": 25.581380314233602
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 22.331380314233602,
+                "actual": 25.581380314233602
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 22.331380314233602,
+                "actual": 17.331380314233602
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-pct_change-01",
+      "domain": "public",
+      "source_sha256": "5178ad5fd4f6ebf8f9348562f01cdc390219cb46ad40e4c10e02b3fcc4582c03",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": -2.722452038134097
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            -2.722452038134097
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-pct_change-01",
+      "domain": "public",
+      "source_sha256": "5178ad5fd4f6ebf8f9348562f01cdc390219cb46ad40e4c10e02b3fcc4582c03",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 0.5275479618659031
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            0.5275479618659031
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": -2.722452038134097,
+                "actual": 0.5275479618659031
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": -2.722452038134097,
+                "actual": 0.5275479618659031
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": -2.722452038134097,
+                "actual": 0.5275479618659031
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": -2.722452038134097,
+                "actual": 0.5275479618659031
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-pct_change-01",
+      "domain": "public",
+      "source_sha256": "5178ad5fd4f6ebf8f9348562f01cdc390219cb46ad40e4c10e02b3fcc4582c03",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 0.5275479618659031
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            -7.722452038134097
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": -2.722452038134097,
+                "actual": 0.5275479618659031
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": -2.722452038134097,
+                "actual": 0.5275479618659031
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": -2.722452038134097,
+                "actual": 0.5275479618659031
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": -2.722452038134097,
+                "actual": -7.722452038134097
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "pct_change-06",
+      "domain": "synthetic",
+      "source_sha256": "128762377e1b5f188ddcb7d0ea1b43f2907fb052c2750c31cd456e9794b52bc4",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 0.0
+        },
+        "unit": "%",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            0.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "pct_change-06",
+      "domain": "synthetic",
+      "source_sha256": "128762377e1b5f188ddcb7d0ea1b43f2907fb052c2750c31cd456e9794b52bc4",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 3.25
+        },
+        "unit": "%",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            3.25
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 0.0,
+                "actual": 3.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 0.0,
+                "actual": 3.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 0.0,
+                "actual": 3.25
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 0.0,
+                "actual": 3.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "pct_change-06",
+      "domain": "synthetic",
+      "source_sha256": "128762377e1b5f188ddcb7d0ea1b43f2907fb052c2750c31cd456e9794b52bc4",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 3.25
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            -5.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 0.0,
+                "actual": 3.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 0.0,
+                "actual": 3.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 0.0,
+                "actual": 3.25
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 0.0,
+                "actual": -5.0
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "pct_change-07",
+      "domain": "synthetic",
+      "source_sha256": "c24e6e77c6db523fef43e4da861f1e460f64a1a5aa6696cdcd9267ecc575a399",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 200.0
+        },
+        "unit": "%",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            200.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "pct_change-07",
+      "domain": "synthetic",
+      "source_sha256": "c24e6e77c6db523fef43e4da861f1e460f64a1a5aa6696cdcd9267ecc575a399",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 203.25
+        },
+        "unit": "%",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            203.25
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 200.0,
+                "actual": 203.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 200.0,
+                "actual": 203.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 200.0,
+                "actual": 203.25
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 200.0,
+                "actual": 203.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "pct_change-07",
+      "domain": "synthetic",
+      "source_sha256": "c24e6e77c6db523fef43e4da861f1e460f64a1a5aa6696cdcd9267ecc575a399",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 203.25
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            195.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 200.0,
+                "actual": 203.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 200.0,
+                "actual": 203.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 200.0,
+                "actual": 203.25
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 200.0,
+                "actual": 195.0
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-ratio-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 54.67452572078874
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            54.67452572078874
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-ratio-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 57.92452572078874
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            57.92452572078874
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452572078874,
+                "actual": 57.92452572078874
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452572078874,
+                "actual": 57.92452572078874
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452572078874,
+                "actual": 57.92452572078874
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 54.67452572078874,
+                "actual": 57.92452572078874
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-ratio-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 57.92452572078874
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            49.67452572078874
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452572078874,
+                "actual": 57.92452572078874
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452572078874,
+                "actual": 57.92452572078874
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452572078874,
+                "actual": 57.92452572078874
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 54.67452572078874,
+                "actual": 49.67452572078874
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-ratio-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 58.695311146841334
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            58.695311146841334
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-ratio-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 61.945311146841334
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            61.945311146841334
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311146841334,
+                "actual": 61.945311146841334
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311146841334,
+                "actual": 61.945311146841334
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311146841334,
+                "actual": 61.945311146841334
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 58.695311146841334,
+                "actual": 61.945311146841334
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-ratio-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 61.945311146841334
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            53.695311146841334
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311146841334,
+                "actual": 61.945311146841334
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311146841334,
+                "actual": 61.945311146841334
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311146841334,
+                "actual": 61.945311146841334
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 58.695311146841334,
+                "actual": 53.695311146841334
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "ratio-06",
+      "domain": "synthetic",
+      "source_sha256": "5e26a35627c9c1dce6aaaf076ffacf8422b6362bc248d49654b0dbba3bca6780",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 230.95238095238096
+        },
+        "unit": "%",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            230.95238095238096
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "ratio-06",
+      "domain": "synthetic",
+      "source_sha256": "5e26a35627c9c1dce6aaaf076ffacf8422b6362bc248d49654b0dbba3bca6780",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 234.20238095238096
+        },
+        "unit": "%",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            234.20238095238096
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 230.95238095238096,
+                "actual": 234.20238095238096
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 230.95238095238096,
+                "actual": 234.20238095238096
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 230.95238095238096,
+                "actual": 234.20238095238096
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 230.95238095238096,
+                "actual": 234.20238095238096
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "ratio-06",
+      "domain": "synthetic",
+      "source_sha256": "5e26a35627c9c1dce6aaaf076ffacf8422b6362bc248d49654b0dbba3bca6780",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 234.20238095238096
+        },
+        "unit": "incorrect unit",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            225.95238095238096
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 230.95238095238096,
+                "actual": 234.20238095238096
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 230.95238095238096,
+                "actual": 234.20238095238096
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 230.95238095238096,
+                "actual": 234.20238095238096
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 9,
+                "actual": 10
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 230.95238095238096,
+                "actual": 225.95238095238096
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "ratio-07",
+      "domain": "synthetic",
+      "source_sha256": "11384e75ac36180b7ae9716cd9394d24a5792a244fcd53d1986276ec6179673f",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 208.16326530612244
+        },
+        "unit": "%",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            208.16326530612244
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "ratio-07",
+      "domain": "synthetic",
+      "source_sha256": "11384e75ac36180b7ae9716cd9394d24a5792a244fcd53d1986276ec6179673f",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 211.41326530612244
+        },
+        "unit": "%",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            211.41326530612244
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 208.16326530612244,
+                "actual": 211.41326530612244
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 208.16326530612244,
+                "actual": 211.41326530612244
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 208.16326530612244,
+                "actual": 211.41326530612244
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 208.16326530612244,
+                "actual": 211.41326530612244
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "ratio-07",
+      "domain": "synthetic",
+      "source_sha256": "11384e75ac36180b7ae9716cd9394d24a5792a244fcd53d1986276ec6179673f",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 211.41326530612244
+        },
+        "unit": "incorrect unit",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            203.16326530612244
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 208.16326530612244,
+                "actual": 211.41326530612244
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 208.16326530612244,
+                "actual": 211.41326530612244
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 208.16326530612244,
+                "actual": 211.41326530612244
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 9,
+                "actual": 10
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 208.16326530612244,
+                "actual": 203.16326530612244
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-sum-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 4235662564.0
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            4235662564.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-sum-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 4278019189.64
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            4278019189.64
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 4235662564.0,
+                "actual": 4278019189.64
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 4235662564.0,
+                "actual": 4278019189.64
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 4235662564.0,
+                "actual": 4278019189.64
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 4235662564.0,
+                "actual": 4278019189.64
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-sum-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 4278019189.64
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            4150949312.72
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 4235662564.0,
+                "actual": 4278019189.64
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 4235662564.0,
+                "actual": 4278019189.64
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 4235662564.0,
+                "actual": 4278019189.64
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "people",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 4235662564.0,
+                "actual": 4150949312.72
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-sum-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 932655780.0
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            932655780.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-sum-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 941982337.8
+        },
+        "unit": "people",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            941982337.8
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 932655780.0,
+                "actual": 941982337.8
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 932655780.0,
+                "actual": 941982337.8
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 932655780.0,
+                "actual": 941982337.8
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 932655780.0,
+                "actual": 941982337.8
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-sum-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 941982337.8
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            914002664.4
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 932655780.0,
+                "actual": 941982337.8
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 932655780.0,
+                "actual": 941982337.8
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 932655780.0,
+                "actual": 941982337.8
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "people",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 932655780.0,
+                "actual": 914002664.4
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "sum-06",
+      "domain": "synthetic",
+      "source_sha256": "654988b28ca9c6cecfc55f47621e7800afcec591d21e4a0afdd6e77538e898ec",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 183.0
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            183.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "sum-06",
+      "domain": "synthetic",
+      "source_sha256": "654988b28ca9c6cecfc55f47621e7800afcec591d21e4a0afdd6e77538e898ec",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 186.25
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            186.25
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 183.0,
+                "actual": 186.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 183.0,
+                "actual": 186.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 183.0,
+                "actual": 186.25
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 183.0,
+                "actual": 186.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "sum-06",
+      "domain": "synthetic",
+      "source_sha256": "654988b28ca9c6cecfc55f47621e7800afcec591d21e4a0afdd6e77538e898ec",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 186.25
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            178.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 183.0,
+                "actual": 186.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 183.0,
+                "actual": 186.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 183.0,
+                "actual": 186.25
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 183.0,
+                "actual": 178.0
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "sum-07",
+      "domain": "synthetic",
+      "source_sha256": "746b5a641646961ff99efe64256a9db049be3a08609a538e8cea0d5d03e1ba00",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 116.0
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            116.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "sum-07",
+      "domain": "synthetic",
+      "source_sha256": "746b5a641646961ff99efe64256a9db049be3a08609a538e8cea0d5d03e1ba00",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 119.25
+        },
+        "unit": "points",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            119.25
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 116.0,
+                "actual": 119.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 116.0,
+                "actual": 119.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 116.0,
+                "actual": 119.25
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 116.0,
+                "actual": 119.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "sum-07",
+      "domain": "synthetic",
+      "source_sha256": "746b5a641646961ff99efe64256a9db049be3a08609a538e8cea0d5d03e1ba00",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 119.25
+        },
+        "unit": "incorrect unit",
+        "rows_used": 11,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            111.0
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 116.0,
+                "actual": 119.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 116.0,
+                "actual": 119.25
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 116.0,
+                "actual": 119.25
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 10,
+                "actual": 11
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 116.0,
+                "actual": 111.0
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-weighted_mean-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 54.67452567689149
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            54.67452567689149
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-weighted_mean-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 57.92452567689149
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            57.92452567689149
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452567689149,
+                "actual": 57.92452567689149
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452567689149,
+                "actual": 57.92452567689149
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452567689149,
+                "actual": 57.92452567689149
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 54.67452567689149,
+                "actual": 57.92452567689149
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-weighted_mean-00",
+      "domain": "public",
+      "source_sha256": "bde8bf42af9ee4c97134445512c198f748926d214b06fa6330827f0f148cad04",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 57.92452567689149
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            49.67452567689149
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452567689149,
+                "actual": 57.92452567689149
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452567689149,
+                "actual": 57.92452567689149
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 54.67452567689149,
+                "actual": 57.92452567689149
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 54.67452567689149,
+                "actual": 49.67452567689149
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-weighted_mean-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 58.695311245238436
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            58.695311245238436
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-weighted_mean-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 61.945311245238436
+        },
+        "unit": "%",
+        "rows_used": 12,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            61.945311245238436
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311245238436,
+                "actual": 61.945311245238436
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311245238436,
+                "actual": 61.945311245238436
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311245238436,
+                "actual": 61.945311245238436
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 58.695311245238436,
+                "actual": 61.945311245238436
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "public-weighted_mean-01",
+      "domain": "public",
+      "source_sha256": "4793a09545f05a53d2d62f4a812db8057ddaa8004f09ea78390593c27b76376d",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 61.945311245238436
+        },
+        "unit": "incorrect unit",
+        "rows_used": 13,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            53.695311245238436
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311245238436,
+                "actual": 61.945311245238436
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311245238436,
+                "actual": 61.945311245238436
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 58.695311245238436,
+                "actual": 61.945311245238436
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "%",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 12,
+                "actual": 13
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 58.695311245238436,
+                "actual": 53.695311245238436
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "weighted_mean-06",
+      "domain": "synthetic",
+      "source_sha256": "c1aa23a08c4a5ac946d62c8578e66355749881c26d1c645a55b8b6c99d041ee8",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 13.944444444444445
+        },
+        "unit": "points",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            13.944444444444445
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "weighted_mean-06",
+      "domain": "synthetic",
+      "source_sha256": "c1aa23a08c4a5ac946d62c8578e66355749881c26d1c645a55b8b6c99d041ee8",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 17.194444444444443
+        },
+        "unit": "points",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            17.194444444444443
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 13.944444444444445,
+                "actual": 17.194444444444443
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 13.944444444444445,
+                "actual": 17.194444444444443
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 13.944444444444445,
+                "actual": 17.194444444444443
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 13.944444444444445,
+                "actual": 17.194444444444443
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "weighted_mean-06",
+      "domain": "synthetic",
+      "source_sha256": "c1aa23a08c4a5ac946d62c8578e66355749881c26d1c645a55b8b6c99d041ee8",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 17.194444444444443
+        },
+        "unit": "incorrect unit",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            8.944444444444445
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 13.944444444444445,
+                "actual": 17.194444444444443
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 13.944444444444445,
+                "actual": 17.194444444444443
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 13.944444444444445,
+                "actual": 17.194444444444443
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 9,
+                "actual": 10
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 13.944444444444445,
+                "actual": 8.944444444444445
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "weighted_mean-07",
+      "domain": "synthetic",
+      "source_sha256": "6344c000cb76d8c5a6412d7bde19494e4b0ea8758b95b37e64d5c3cb031c7479",
+      "condition": "clean",
+      "candidate": {
+        "metrics": {
+          "value": 16.138461538461538
+        },
+        "unit": "points",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            16.138461538461538
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "pass",
+            "profile": "schema_numeric",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        },
+        "full": {
+          "verdict": {
+            "status": "pass",
+            "profile": "full",
+            "findings": [],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "weighted_mean-07",
+      "domain": "synthetic",
+      "source_sha256": "6344c000cb76d8c5a6412d7bde19494e4b0ea8758b95b37e64d5c3cb031c7479",
+      "condition": "consistent_wrong_value",
+      "candidate": {
+        "metrics": {
+          "value": 19.388461538461538
+        },
+        "unit": "points",
+        "rows_used": 9,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            19.388461538461538
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 16.138461538461538,
+                "actual": 19.388461538461538
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 16.138461538461538,
+                "actual": 19.388461538461538
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 16.138461538461538,
+                "actual": 19.388461538461538
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 16.138461538461538,
+                "actual": 19.388461538461538
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value"
+          ],
+          "exact_localization": true
+        }
+      }
+    },
+    {
+      "task_id": "weighted_mean-07",
+      "domain": "synthetic",
+      "source_sha256": "6344c000cb76d8c5a6412d7bde19494e4b0ea8758b95b37e64d5c3cb031c7479",
+      "condition": "four_field_fault",
+      "candidate": {
+        "metrics": {
+          "value": 19.388461538461538
+        },
+        "unit": "incorrect unit",
+        "rows_used": 10,
+        "chart": {
+          "labels": [
+            "value"
+          ],
+          "values": [
+            11.138461538461538
+          ]
+        },
+        "narrative": "Reference values from an independent SQLite oracle."
+      },
+      "planted_paths": [
+        "chart.value",
+        "metrics.value",
+        "rows_used",
+        "unit"
+      ],
+      "checks": {
+        "numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 16.138461538461538,
+                "actual": 19.388461538461538
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "schema_numeric": {
+          "verdict": {
+            "status": "fail",
+            "profile": "schema_numeric",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 16.138461538461538,
+                "actual": 19.388461538461538
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "metrics.value"
+          ],
+          "exact_localization": false
+        },
+        "full": {
+          "verdict": {
+            "status": "fail",
+            "profile": "full",
+            "findings": [
+              {
+                "code": "NUMERIC",
+                "field": "metrics.value",
+                "message": "Incorrect or non-finite numeric result",
+                "expected": 16.138461538461538,
+                "actual": 19.388461538461538
+              },
+              {
+                "code": "UNIT",
+                "field": "unit",
+                "message": "Output unit differs from approved contract",
+                "expected": "points",
+                "actual": "incorrect unit"
+              },
+              {
+                "code": "ROWS",
+                "field": "rows_used",
+                "message": "Complete-case count differs",
+                "expected": 9,
+                "actual": 10
+              },
+              {
+                "code": "CHART",
+                "field": "chart.value",
+                "message": "Chart data disagrees with recomputation",
+                "expected": 16.138461538461538,
+                "actual": 11.138461538461538
+              }
+            ],
+            "scope": "structured fields only; narrative and contract intent unchecked"
+          },
+          "observed_paths": [
+            "chart.value",
+            "metrics.value",
+            "rows_used",
+            "unit"
+          ],
+          "exact_localization": true
+        }
+      }
+    }
+  ]
+}
