@@ -29,7 +29,7 @@ separately, because the documents do not explain how to combine them.
 - A4, 2.5 cm side margins, 2.75 cm top and 3 cm bottom.
 - 12-point body text, 1.5 line spacing and a two-em first-line indent.
 - Centered major headings and section-based figure, table and equation numbering.
-- Course header, centered page number, booktabs tables and GB/T 7714 references.
+- Running header with the project and course names, centered page number, booktabs tables and GB/T 7714 references.
 - An English cover using the supplied SCU wordmark, student/course/instructor fields
   and academic term. The submission copy includes the student number. Public
   source uses a local ignored identity file for that field.

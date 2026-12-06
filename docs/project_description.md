@@ -4,7 +4,7 @@
 
 BAHODIR KODIRJON UGLI NAZAROV · Software Engineering, Sichuan University
 
-New Software Technology · Dr. Hu Dasha · November 2026
+New Software Technology · Dr. Hu Dasha · December 2026
 
 ## Problem and research questions
 

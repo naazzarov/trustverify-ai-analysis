@@ -4,6 +4,8 @@
 \input{study_macros.tex}
 \newcommand{\AuthorName}{BAHODIR KODIRJON UGLI NAZAROV}
 \newcommand{\StudentID}{}
+\newcommand{\SubmissionMonth}{December 2026}
+\newcommand{\ProjectRepository}{https://github.com/naazzarov/trustverify-ai-analysis}
 \IfFileExists{identity.tex}{\input{identity.tex}}{}
 \hypersetup{pdftitle={TrustVerify: Executable Verification of AI-Generated Data Analysis},pdfauthor={BAHODIR KODIRJON UGLI NAZAROV}}
 \begin{document}
@@ -11,29 +13,33 @@
 \begin{titlepage}
 \thispagestyle{empty}
 \begin{center}
-\vspace*{8mm}
-\includegraphics[width=10cm]{figures/SCU_TITLE.png}\par
+\vspace*{5mm}
+\includegraphics[width=9.2cm]{figures/SCU_TITLE.png}\par
+\vspace{2mm}
+{\large\sffamily\bfseries\color{SCURed} Sichuan University}\par
+\vspace{10mm}
+{\color{SCURed}\rule{22mm}{.8pt}}\par
 \vspace{5mm}
-{\large\sffamily Sichuan University}\par
-\vspace{13mm}
-{\fontsize{25}{31}\selectfont\sffamily\bfseries Course Paper}\par
-\vspace{12mm}
-{\fontsize{22}{28}\selectfont\bfseries TrustVerify}\par
-\vspace{8mm}
+{\small\sffamily\bfseries\color{Muted} COURSE PAPER}\par
+\vspace{5mm}
+{\fontsize{32}{38}\selectfont\bfseries\color{Ink} TrustVerify}\par
+\vspace{4mm}
+{\setstretch{1.08}\fontsize{18}{23}\selectfont\color{Ink} Executable Verification of\\
+AI-Generated Data Analysis\par}
+\vspace{11mm}
 \begingroup\setstretch{1.1}\renewcommand{\arraystretch}{1.1}
 \begin{tabular}{@{}r@{\hspace{.6cm}}l@{}}
-\coverfield{Project title}{Executable Verification of\\AI-Generated Data Analysis}
 \coverfield{Course}{New Software Technology}
 \coverfield{University}{Sichuan University}
 \coverfield{Program}{Software Engineering}
-\coverfield{Student}{\fontsize{10.5}{13}\selectfont\AuthorName}
+\coverfield{Student}{\fontsize{11}{14}\selectfont\AuthorName}
 \ifdefempty{\StudentID}{}{\coverfield{Student ID}{\StudentID}}
 \coverfield{Instructor}{Dr. Hu Dasha}
 \end{tabular}
 \endgroup
 \vfill
-{\large Academic Year 2026--2027, Semester 1}\par
-\vspace{3mm}{\normalsize November 2026}\par
+{\small\sffamily\color{Muted} Academic Year 2026--2027, Semester 1}\par
+\vspace{2mm}{\normalsize\sffamily\bfseries\color{Ink}\SubmissionMonth}\par
 \vspace{6mm}
 \end{center}
 \end{titlepage}
@@ -45,11 +51,14 @@ AI-generated analyses can report a correct statistic beside a contradictory char
 
 The evaluation archives 288 model calls across an initial pilot and a paired extension. The extension uses Qwen2.5 1.5B on 24 new tasks, including 12 derived from World Bank data. Initial schema compliance is 20/24 in JSON mode and 23/24 with schema constraints. After executable feedback, 19/24 and 18/24 numerical results agree with the reference in the respective modes. Complete structured correctness remains 0/24 in every condition, with chart agreement a persistent failure. The prototype accepts custom CSVs and generates receipts that reproduce individual verification decisions. The results show why format compliance, numerical agreement and the validity of a report's interpretation each require their own evidence.
 
-\vspace{3mm}
-\noindent\textbf{Reproducibility.} Code, data and model outputs are in the \href{https://github.com/naazzarov/trustverify-ai-analysis}{\textcolor{Cobalt}{TrustVerify GitHub repository}}.
+\vspace{5mm}
+\noindent{\color{SCURed}\rule{18mm}{.7pt}}\par
+\noindent\textsf{\textbf{Reproducibility}}\par
+\noindent Source code, datasets, saved model responses and instructions for reproducing the results are available in the
+\href{\ProjectRepository}{\textcolor{Cobalt}{TrustVerify GitHub repository}}.
 
 \vspace{4mm}
-\noindent\textbf{Keywords:} language models, verification, data analysis, JSON Schema, reproducibility
+\noindent\textsf{\textbf{Keywords:}} language models, verification, data analysis, JSON Schema, reproducibility
 \clearpage
 \setcounter{tocdepth}{2}
 \begingroup\small\setstretch{1.05}
@@ -82,7 +91,8 @@ TrustDABench studies reliability when evidence is insufficient and robustness wh
 \begin{table}[!htbp]\centering\small
 \caption{Position of the project relative to recent research. Benchmark scores are not directly comparable.}
 \label{tab:position}
-\begin{tabular}{@{}p{3.8cm}p{4.7cm}p{6.4cm}@{}}\toprule
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.8cm}
+  >{\raggedright\arraybackslash}p{4.7cm}>{\raggedright\arraybackslash}p{6.4cm}@{}}\toprule
 Research direction & Evidence assessed & Scope of this project\\\midrule
 Tool-supported revision~\cite{gou2024critic} & External feedback during correction & Field findings from fixed descriptive operations\\
 Constrained generation~\cite{geng2025jsonschema} & Structure, coverage and quality & Identical prompts; JSON versus schema API setting\\

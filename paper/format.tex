@@ -7,10 +7,11 @@
 \usepackage{graphicx,booktabs,array,amsmath,mathtools}
 \usepackage[table]{xcolor}
 \definecolor{Ink}{HTML}{142033}
-\definecolor{Cobalt}{HTML}{315DF6}
+\definecolor{Cobalt}{HTML}{164A91}
 \definecolor{Copper}{HTML}{BE7132}
 \definecolor{Muted}{HTML}{536174}
 \definecolor{SCURed}{HTML}{A42B2B}
+\definecolor{Rule}{HTML}{C5C9D0}
 \definecolor{CodeBack}{HTML}{1E1E1E}
 \definecolor{CodeText}{HTML}{D4D4D4}
 \definecolor{CodeKey}{HTML}{9CDCFE}
@@ -35,25 +36,28 @@
 \usepackage{hyperref,fancyhdr,etoolbox,needspace}
 \urlstyle{same}
 \hypersetup{hidelinks}
-\captionsetup{font=small,labelfont=bf,labelsep=quad}
+\captionsetup{font=small,labelfont={bf,sf},labelsep=quad}
 \setstretch{1.5}
 \setlength{\parindent}{2em}
 \setlength{\parskip}{2pt}
 \setlength{\emergencystretch}{2em}
 \setcounter{secnumdepth}{3}
-\titleformat{\section}{\centering\fontsize{16}{20}\selectfont\sffamily\bfseries}{\thesection}{1em}{}
-\titleformat{\subsection}{\fontsize{14}{18}\selectfont\sffamily\bfseries}{\thesubsection}{1em}{}
-\titleformat{\subsubsection}{\fontsize{12}{16}\selectfont\sffamily\bfseries}{\thesubsubsection}{1em}{}
+\titleformat{\section}{\centering\fontsize{16}{20}\selectfont\sffamily\bfseries\color{Ink}}{\textcolor{SCURed}{\thesection}}{.75em}{}
+\titleformat{\subsection}{\fontsize{14}{18}\selectfont\sffamily\bfseries\color{Ink}}{\thesubsection}{.75em}{}
+\titleformat{\subsubsection}{\fontsize{12}{16}\selectfont\sffamily\bfseries\color{Ink}}{\thesubsubsection}{.75em}{}
 \titlespacing*{\section}{0pt}{18pt}{18pt}
 \titlespacing*{\subsection}{0pt}{18pt}{6pt}
 \pretocmd{\section}{\Needspace{8\baselineskip}}{}{}
 \pretocmd{\subsection}{\Needspace{5\baselineskip}}{}{}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[C]{\small New Software Technology --- Course Paper}
-\fancyfoot[C]{\small\thepage}
-\renewcommand{\headrulewidth}{.8pt}
-\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\thepage}\renewcommand{\headrulewidth}{0pt}}
+\fancyhead[L]{\small\sffamily\bfseries\color{Ink} TrustVerify}
+\fancyhead[R]{\small\sffamily\color{Muted} New Software Technology}
+\fancyfoot[C]{\small\sffamily\color{Muted}\thepage}
+\renewcommand{\headrulewidth}{.4pt}
+\let\courseheadrule\headrule
+\renewcommand{\headrule}{\begingroup\color{Rule}\courseheadrule\endgroup}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\sffamily\color{Muted}\thepage}\renewcommand{\headrulewidth}{0pt}}
 \AtBeginDocument{\numberwithin{lstlisting}{section}\renewcommand{\thelstlisting}{\thesection-\arabic{lstlisting}}}
 \numberwithin{equation}{section}
 \numberwithin{figure}{section}
@@ -61,4 +65,6 @@
 \renewcommand{\theequation}{\thesection-\arabic{equation}}
 \renewcommand{\thefigure}{\thesection-\arabic{figure}}
 \renewcommand{\thetable}{\thesection-\arabic{table}}
-\newcommand{\coverfield}[2]{\textsf{\textbf{#1}} & \parbox[b]{10cm}{\centering #2\par\vspace{2mm}\hrule height .5pt}\\[7mm]}
+\newcommand{\coverfield}[2]{\textsf{\bfseries\color{Muted}#1} &
+  \textsf{\color{Ink}#2}\\[-1.7ex]
+  & {\color{Rule}\rule{9.4cm}{.55pt}}\\[2.6mm]}

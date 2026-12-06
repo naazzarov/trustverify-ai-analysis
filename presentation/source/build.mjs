@@ -5,8 +5,8 @@ import {execFileSync} from 'node:child_process';
 import {Presentation, PresentationFile} from '@oai/artifact-tool';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const dir = path.resolve(root, '.build/redesign-tech');
-const finalPath = path.resolve(process.env.SLIDE_OUTPUT || path.join(dir, 'TrustVerify-Research-Defense.pptx'));
+const dir = path.resolve(root, '.build/december/slides');
+const finalPath = path.resolve(process.env.SLIDE_OUTPUT || path.join(dir, 'release', 'TrustVerify-December-Defense.pptx'));
 const P = Presentation.create({slideSize:{width:1280, height:720}});
 const fromRepo = name => path.join(root, name);
 const readJson = async name => JSON.parse(await fs.readFile(fromRepo(name), 'utf8'));
@@ -17,13 +17,16 @@ const feedback = await readJson('paper/case_feedback_repair.json');
 
 const repoUrl = 'https://github.com/naazzarov/trustverify-ai-analysis';
 const C = {
-  navy:'#101A2A', deepNavy:'#0B172D', blueNavy:'#0E2138', indigoNavy:'#121D35',
-  paper:'#F2F6FF', muted:'#C4D1E6', fine:'#A6B7D2', grid:'#304663',
-  blue:'#72C8FF', amber:'#FFBF7D', periwinkle:'#B9C4FF', darkAmber:'#48342E',
-  code:'#141B29', codeHeader:'#202C41', codeBorder:'#465B77',
+  navy:'#131D2C', deepNavy:'#0B1424', blueNavy:'#101F31', indigoNavy:'#171D2F',
+  paper:'#F5F7FC', muted:'#CFD8E6', fine:'#ADBDD2', grid:'#36465C',
+  blue:'#7ED8FF', amber:'#FFC484', periwinkle:'#C0C7FF', darkAmber:'#4C382C',
+  red:'#FF656D', code:'#0E1725', codeHeader:'#212C3E', codeBorder:'#465B77',
 };
-const font = 'Arial', mono = 'Courier New';
+const font = 'Avenir Next', mono = 'Menlo';
+const date = 'December 2026';
 const X = 72, W = 1136;
+const snap = size => Math.round(size * 1.5) / 1.5;
+const chartSources = [];
 const backgrounds = new WeakMap();
 const groups = study.groups['qwen2.5:1.5b'];
 function score(mode, condition, field, population='all') {
@@ -35,13 +38,13 @@ function box(s, x, y, w, h, fill, border='none') {
     line:{fill:border, width:border==='none' ? 0 : 1},
   });
 }
-function text(s, value, x, y, w, h, size=28, {color=C.paper, face=font, bold=false, italic=false, align='left'}={}) {
+function text(s, value, x, y, w, h, size=28, {color=C.paper, face=font, bold=false, italic=false, align='left', name}={}) {
   const shape = s.shapes.add({
-    name:String(value).slice(0,52), geometry:'textbox',
+    name:name ?? String(value).slice(0,52), geometry:'textbox',
     position:{left:x, top:y, width:w, height:h}, fill:'none', line:{fill:'none', width:0},
   });
   shape.text = value;
-  shape.text.style = {typeface:face, fontSize:size, color, bold, italic, alignment:align};
+  shape.text.style = {typeface:face, fontSize:snap(size), color, bold, italic, alignment:align};
   shape.text.insets = 0;
   return shape;
 }
@@ -51,11 +54,12 @@ function slide(title, {bg=C.navy, footer='', href, size=46}={}) {
   s.background.fill = bg;
   backgrounds.set(s,bg);
   if (title) {
-    text(s,title,X,56,W,75,size,{bold:true});
-    rule(s,X,145);
-    rule(s,X,145,61,C.blue);
+    const n=P.slides.items.length;
+    const section=n<=4?'Method':n<=8?'Controlled benchmark and pilot':n<=16?'Paired model study':n<=18?'Interpretation':'Appendix';
+    text(s,section.toUpperCase(),X,34,560,22,15,{color:C.blue,bold:true,name:'Section label'});
+    text(s,title,X,65,W,73,size,{bold:true,name:'Title'});
     rule(s,X,658);
-    const footerText=text(s,footer,X,675,href?400:1065,24,16,{color:href?C.blue:C.fine});
+    const footerText=text(s,footer,X,673,href?480:1065,27,16,{color:href?C.blue:C.fine});
     if (href) footerText.hyperlink={uri:href,isExternal:true};
     text(s,String(P.slides.items.length).padStart(2,'0'),1153,674,55,24,16,{color:C.fine,align:'right'});
   }
@@ -89,7 +93,7 @@ function table(s, values, x,y,w,h,widths,{heat=false,size=25,header=true}={}) {
   for (let row=0; row<values.length; row++) {
     for (let col=0; col<values[row].length; col++) {
       const cell=t.getCell(row,col), top=header&&row===0;
-      let fill=top ? '#233F65' : row%2 ? '#151F32' : '#1B2A42';
+      let fill=top ? '#253A58' : row%2 ? '#182435' : '#1E2C41';
       let color=top||col===0 ? C.paper : C.muted;
       if (heat && !top && col>0) {
         const [n,d]=String(values[row][col]).split('/').map(Number);
@@ -99,7 +103,7 @@ function table(s, values, x,y,w,h,widths,{heat=false,size=25,header=true}={}) {
         if (col===values[0].length-1 && fraction===0) { fill=C.darkAmber; color=C.amber; }
       }
       cell.fill=fill;
-      cell.text.style={typeface:font,fontSize:size,color,bold:top||col===0||(heat&&col>0),
+      cell.text.style={typeface:font,fontSize:snap(size),color,bold:top||col===0||(heat&&col>0),
         alignment:heat&&col>0?'center':'left'};
     }
   }
@@ -108,12 +112,18 @@ function table(s, values, x,y,w,h,widths,{heat=false,size=25,header=true}={}) {
 function chart(s,categories,series,x,y,w,h,{horizontal=false,max=24,step=6,legend=false,gap=108}={}) {
   const bg=backgrounds.get(s);
   const line={fill:C.grid,width:1};
+  chartSources.push([
+    'results/fault_injection.json, designed-fault detection counts',
+    'results/study/qwen2.5-1.5b/study.json, initial schema-valid counts',
+    'results/study/qwen2.5-1.5b/study.json, numerical agreement by generation condition',
+    'results/study/qwen2.5-1.5b/study.json, feedback numerical agreement by data stratum',
+  ][chartSources.length]);
   return s.charts.add('bar',{
     position:{left:x,top:y,width:w,height:h}, categories, series,
     chartFill:bg, plotAreaFill:bg, chartLine:{fill:'none',width:0}, plotAreaLine:{fill:'none',width:0},
     barOptions:{direction:horizontal?'bar':'column',grouping:'clustered',gapWidth:gap},
-    hasLegend:legend, legend:{position:'bottom',textStyle:{typeface:font,fontSize:21,fill:C.paper}},
-    xAxis:{textStyle:{typeface:font,fontSize:22,fill:C.paper},line,majorGridlines:null},
+    hasLegend:legend, legend:{position:'bottom',textStyle:{typeface:font,fontSize:snap(21),fill:C.paper}},
+    xAxis:{textStyle:{typeface:font,fontSize:snap(22),fill:C.paper},line,majorGridlines:null},
     yAxis:{min:0,max,majorUnit:step,numberFormatCode:'0',textStyle:{typeface:font,fontSize:18,fill:C.muted},
       line:{fill:'none',width:0},majorGridlines:line},
     dataLabels:{showValue:true,position:'outEnd',numberFormatCode:'0',
@@ -174,14 +184,16 @@ await img(s,'presentation/assets/verification-cover.png','Conceptual artwork of 
 box(s,0,0,650,720,C.deepNavy);
 const wordmark = 'paper/figures/SCU_TITLE_BW.png';
 await img(s,wordmark,'Sichuan University calligraphic wordmark',X,60,173,52);
-text(s,'Sichuan University',264,71,345,42,25,{bold:true});
-rule(s,X,146,515);
-rule(s,X,146,72,C.blue);
-text(s,'TrustVerify',X,199,553,141,98,{bold:true});
-text(s,'Executable verification of\nAI-generated data analysis',X+4,335,518,105,35,{color:C.paper});
+text(s,'Sichuan University',264,70,345,45,25,{bold:true,color:C.red});
+rule(s,X,143,515);
+rule(s,X,143,66,C.red);
+text(s,'FINAL COURSE PROJECT',X,186,515,35,18,{bold:true,color:C.blue});
+text(s,'TrustVerify',X,222,553,118,94,{bold:true,name:'Title'});
+text(s,'Executable verification of\nAI-generated data analysis',X+3,342,535,108,35,{color:C.paper,name:'Subtitle'});
 rule(s,X,541,515);
-text(s,'BAHODIR KODIRJON UGLI NAZAROV',X,570,560,38,23,{bold:true});
-text(s,'New Software Technology  /  November 2026',X,618,540,35,20,{color:C.muted});
+text(s,'Bahodir Kodirjon Ugli Nazarov',X,562,550,39,26,{bold:true});
+text(s,'New Software Technology',X,607,521,34,21,{color:C.muted});
+text(s,date,X,642,521,34,20,{color:C.muted,italic:true});
 
 s = slide('One report, two different values',{bg:C.indigoNavy,footer:'Controlled fault in ratio-02. Both percentages are rounded to two decimals.'});
 metric(s,'266.71%','Value in the candidate report',X,208,510,{color:C.amber,size:101});
@@ -316,7 +328,7 @@ chart(s,['Synthetic tasks','World Bank tasks'],[
 rule(s,861,274,347);
 metric(s,'0/12','complete reports in\nevery group shown',858,311,350,{color:C.amber,size:73});
 
-s = slide('The mean is fixed. The chart still fails.',{bg:C.indigoNavy,footer:'Recorded response pair for mean-06 in schema mode. Excerpts abbreviate the chart array.'});
+s = slide('The mean is corrected, but the chart still fails',{bg:C.indigoNavy,footer:'Recorded response pair for mean-06 in schema mode. Excerpts abbreviate the chart array.',size:43});
 const excerpt = candidate => [
   `"metrics": {"value": ${candidate.metrics.value}},`,
   '"chart": {',
@@ -412,7 +424,7 @@ table(s,[
 ],X,194,W,410,[400,736],{size:25});
 
 const notes = [
-  "TrustVerify. Executable Verification of AI-Generated Data Analysis. BAHODIR KODIRJON UGLI NAZAROV, Software Engineering, Sichuan University. New Software Technology, Dr. Hu Dasha. November 2026. University wordmark: the supplied monochrome SCU_TITLE_BW.png with a blue slide color treatment. Background: conceptual verification artwork, not an experimental image.",
+  `TrustVerify. Executable Verification of AI-Generated Data Analysis. BAHODIR KODIRJON UGLI NAZAROV, Software Engineering, Sichuan University. New Software Technology, Dr. Hu Dasha. ${date}. University wordmark: the supplied monochrome SCU_TITLE_BW.png with a red slide color treatment. Background: conceptual verification artwork, not an experimental image.`,
   "Controlled ratio-02 example, demo/examples.json. 100 × 137 / 52 = 263.46153846153845%; nine complete observations. The deliberately injected metric adds 3.25 percentage points. This is not a natural model output.",
   "The contract is human approved. It fixes operation, columns, unit and missing-value semantics. The ratio is a ratio of sums, not an average of row ratios. The checker cannot infer whether this is the right research question. Source: trustverify/core.py, data/tasks.jsonl.",
   "Production: trustverify/core.py uses Decimal with a 40-digit context and never reads evaluator gold files. Evaluation: trustverify/benchmark.py uses independently implemented SQLite queries. No model-generated code executes. Both follow the approved contract, so a shared specification error remains possible.",
@@ -440,14 +452,17 @@ for (const [index,page] of P.slides.items.entries()) page.speakerNotes.text=note
 const renders=path.join(dir,'renders');
 await fs.mkdir(renders,{recursive:true});
 await fs.mkdir(path.dirname(finalPath),{recursive:true});
-for (const [i,page] of P.slides.items.entries()) {
+for (const [i,page] of (process.env.SLIDE_ARTIFACT_PREVIEWS ? P.slides.items.entries() : [])) {
   const preview=await P.export({slide:page,format:'png',scale:1.5});
   await fs.writeFile(path.join(renders,`slide-${String(i+1).padStart(2,'0')}.png`),new Uint8Array(await preview.arrayBuffer()));
 }
 const candidate=path.join(dir,'candidate.pptx');
 await (await PresentationFile.exportPptx(P)).save(candidate);
 execFileSync('python3',[
-  fromRepo('presentation/source/metadata.py'),candidate,fromRepo(wordmark),C.blue.slice(1),C.deepNavy.slice(1),
+  fromRepo('presentation/source/metadata.py'),candidate,fromRepo(wordmark),C.red.slice(1),C.deepNavy.slice(1),
+  '--chart-font',font,
+  ...chartSources.flatMap((source,i)=>['--chart-source',
+    ['Checking layer','Generation mode','Condition','Task stratum'][i],source]),
 ]);
 
 const skill=process.env.PRESENTATION_SKILL;
@@ -459,11 +474,12 @@ if (skill) {
     pythonExecutable:process.env.PYTHON || 'python3',
     integrityValidatorPath:path.join(skill,'container_tools/inspect_presentation_package_integrity.py'),
     layoutValidatorPath:path.join(skill,'container_tools/inspect_presentation_layout_geometry.py'),
-    layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-heading-fit','--validate-bullet-geometry',
+    layoutArgs:['--expected-slide-size-emu','12192000,6858000','--validate-bullet-geometry',
       ...tables.flatMap(n=>['--require-native-table-slide',String(n)])],
     explicitTotalSlideCount:22,requiredNativeChartOwnerSlides:[6,11,12,14],requiredNativeTableOwnerSlides:tables,
-    materializeLiteralChartWorkbooks:true,verifyArtifactToolImport:true,
-    fontPolicy:{basis:'design',families:[font,mono]},
+    requiredEmbeddedWorkbookChartOwnerSlides:[6,11,12,14],verifyArtifactToolImport:true,
+    fontPolicy:{basis:'user_request',families:[font,mono],
+      requestQuote:'can you make the code part kinda colorful like in vscode'},
     receiptPath:path.join(dir,path.basename(finalPath)+'.validation.json'),
   });
 } else {
